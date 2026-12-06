@@ -1,0 +1,114 @@
+name: Verify stockout replay
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Download and replay publisher data
+        run: |
+          mkdir -p data
+          curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet -o data/train.parquet
+          curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet -o data/eval.parquet
+          python followup.py --out .tmp/replay
+      - name: Verify published counts and render the review card
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          archived = Path("results/followup_metrics.json")
+          if archived.exists():
+              expected = json.loads(archived.read_text())
+              actual = json.loads(Path(".tmp/replay/followup_metrics.json").read_text())
+              if "feature_order" in expected:
+                  assert actual["feature_order"] == expected["feature_order"]
+                  for policy, row in actual["publisher_eval"].items():
+                      for field in ("checks", "hits", "near"):
+                          assert row[field] == expected["publisher_eval"][policy][field], (policy, field)
+                  for field in ("selected_challenger", "selected_rule", "decision"):
+                      assert actual[field] == expected[field], field
+          audit = json.loads(Path(".tmp/replay/decision_audit.json").read_text())
+          assert audit["selected_vs_incumbent_swaps"]["extra_hits"] == actual["challenger_vs_incumbent"]["extra_hits"]
+          published_audit = Path("results/decision_audit.json")
+          if published_audit.exists():
+              assert audit == json.loads(published_audit.read_text())
+          labor = json.loads(Path(".tmp/replay/labor_budget.json").read_text())
+          baseline = labor["frontier"][labor["baseline_capacity"] - 1]["policies"]
+          for policy, counts in baseline.items():
+              expected_policy = actual["publisher_eval"][policy]
+              assert (counts["checks"], counts["hits"], counts["early"]) == (
+                  expected_policy["checks"], expected_policy["hits"], expected_policy["near"]
+              ), policy
+          published_labor = Path("results/labor_budget.json")
+          if published_labor.exists():
+              assert labor == json.loads(published_labor.read_text())
+          published_alternate = Path("results/alternate_predictions.csv")
+          if published_alternate.exists():
+              assert published_alternate.read_bytes() == Path(".tmp/replay/alternate_predictions.csv").read_bytes()
+          PY
+          python review.py F001 --cases .tmp/replay/predictions.csv --mode card
+          python review.py A001 --cases .tmp/replay/alternate_predictions.csv --mode card
+      - name: Reproduce the original replay
+        run: |
+          python backtest.py --out .tmp/original
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          actual = json.loads(Path(".tmp/original/metrics.json").read_text())
+          expected = json.loads(Path("results/metrics.json").read_text())
+          assert actual["baseline"] == expected["baseline"]
+          for policy, row in actual["test"].items():
+              original = expected["test"][policy]
+              assert row["checks"] == original["checks"], policy
+              if policy == "predictive":
+                  # The original pipeline did not explicitly order rows before fitting.
+                  for field in ("hits", "near"):
+                      assert abs(row[field] - original[field]) / row["checks"] <= .002, field
+              else:
+                  assert row["hits"] == original["hits"] and row["near"] == original["near"], policy
+          PY
+      - name: Record verified results
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          r = json.loads(Path(".tmp/replay/followup_metrics.json").read_text())
+          print(f"Publisher holdout decision: `{r['decision']}`")
+          print()
+          print("| Policy | Checks | Hits | Hits / 100 | Early / 100 | Utility / 100 |")
+          print("| --- | ---: | ---: | ---: | ---: | ---: |")
+          for name, row in r["publisher_eval"].items():
+              print(f"| {name} | {row['checks']:,} | {row['hits']:,} | {row['hits_per_100']:.2f} | {row['near_per_100']:.2f} | {row['utility_per_100']:.2f} |")
+          PY
+          cat .tmp/replay/predictions.csv
+          cat .tmp/replay/alternate_predictions.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-stockout-replay
+          path: |
+            .tmp/replay/followup_metrics.json
+            .tmp/replay/decision_audit.json
+            .tmp/replay/labor_budget.json
+            .tmp/replay/predictions.csv
+            .tmp/replay/alternate_predictions.csv
+          if-no-files-found: error

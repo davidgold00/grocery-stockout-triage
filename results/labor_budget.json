@@ -1,0 +1,593 @@
+{
+  "baseline_capacity": 10,
+  "selected_policy": "multiclass",
+  "incumbent_hits_at_baseline_capacity": 29896,
+  "smallest_matching_capacity": 10,
+  "frontier": [
+    {
+      "capacity": 1,
+      "policies": {
+        "multiclass": {
+          "checks": 6284,
+          "hits": 3698,
+          "early": 288,
+          "slot_checks": 6284,
+          "slot_hits": 3698,
+          "slot_early": 288
+        },
+        "incumbent": {
+          "checks": 6284,
+          "hits": 3595,
+          "early": 349,
+          "slot_checks": 6284,
+          "slot_hits": 3595,
+          "slot_early": 349
+        },
+        "pooled_history": {
+          "checks": 6284,
+          "hits": 3329,
+          "early": 303,
+          "slot_checks": 6284,
+          "slot_hits": 3329,
+          "slot_early": 303
+        }
+      }
+    },
+    {
+      "capacity": 2,
+      "policies": {
+        "multiclass": {
+          "checks": 12562,
+          "hits": 7216,
+          "early": 641,
+          "slot_checks": 6278,
+          "slot_hits": 3518,
+          "slot_early": 353
+        },
+        "incumbent": {
+          "checks": 12562,
+          "hits": 6987,
+          "early": 758,
+          "slot_checks": 6278,
+          "slot_hits": 3392,
+          "slot_early": 409
+        },
+        "pooled_history": {
+          "checks": 12562,
+          "hits": 6512,
+          "early": 626,
+          "slot_checks": 6278,
+          "slot_hits": 3183,
+          "slot_early": 323
+        }
+      }
+    },
+    {
+      "capacity": 3,
+      "policies": {
+        "multiclass": {
+          "checks": 18840,
+          "hits": 10591,
+          "early": 1022,
+          "slot_checks": 6278,
+          "slot_hits": 3375,
+          "slot_early": 381
+        },
+        "incumbent": {
+          "checks": 18840,
+          "hits": 10210,
+          "early": 1193,
+          "slot_checks": 6278,
+          "slot_hits": 3223,
+          "slot_early": 435
+        },
+        "pooled_history": {
+          "checks": 18840,
+          "hits": 9502,
+          "early": 966,
+          "slot_checks": 6278,
+          "slot_hits": 2990,
+          "slot_early": 340
+        }
+      }
+    },
+    {
+      "capacity": 4,
+      "policies": {
+        "multiclass": {
+          "checks": 25118,
+          "hits": 13803,
+          "early": 1431,
+          "slot_checks": 6278,
+          "slot_hits": 3212,
+          "slot_early": 409
+        },
+        "incumbent": {
+          "checks": 25118,
+          "hits": 13339,
+          "early": 1609,
+          "slot_checks": 6278,
+          "slot_hits": 3129,
+          "slot_early": 416
+        },
+        "pooled_history": {
+          "checks": 25118,
+          "hits": 12295,
+          "early": 1285,
+          "slot_checks": 6278,
+          "slot_hits": 2793,
+          "slot_early": 319
+        }
+      }
+    },
+    {
+      "capacity": 5,
+      "policies": {
+        "multiclass": {
+          "checks": 31394,
+          "hits": 16852,
+          "early": 1867,
+          "slot_checks": 6276,
+          "slot_hits": 3049,
+          "slot_early": 436
+        },
+        "incumbent": {
+          "checks": 31394,
+          "hits": 16340,
+          "early": 2031,
+          "slot_checks": 6276,
+          "slot_hits": 3001,
+          "slot_early": 422
+        },
+        "pooled_history": {
+          "checks": 31394,
+          "hits": 14961,
+          "early": 1626,
+          "slot_checks": 6276,
+          "slot_hits": 2666,
+          "slot_early": 341
+        }
+      }
+    },
+    {
+      "capacity": 6,
+      "policies": {
+        "multiclass": {
+          "checks": 37652,
+          "hits": 19826,
+          "early": 2254,
+          "slot_checks": 6258,
+          "slot_hits": 2974,
+          "slot_early": 387
+        },
+        "incumbent": {
+          "checks": 37652,
+          "hits": 19261,
+          "early": 2393,
+          "slot_checks": 6258,
+          "slot_hits": 2921,
+          "slot_early": 362
+        },
+        "pooled_history": {
+          "checks": 37652,
+          "hits": 17456,
+          "early": 1916,
+          "slot_checks": 6258,
+          "slot_hits": 2495,
+          "slot_early": 290
+        }
+      }
+    },
+    {
+      "capacity": 7,
+      "policies": {
+        "multiclass": {
+          "checks": 43898,
+          "hits": 22677,
+          "early": 2609,
+          "slot_checks": 6246,
+          "slot_hits": 2851,
+          "slot_early": 355
+        },
+        "incumbent": {
+          "checks": 43898,
+          "hits": 22059,
+          "early": 2768,
+          "slot_checks": 6246,
+          "slot_hits": 2798,
+          "slot_early": 375
+        },
+        "pooled_history": {
+          "checks": 43898,
+          "hits": 19956,
+          "early": 2192,
+          "slot_checks": 6246,
+          "slot_hits": 2500,
+          "slot_early": 276
+        }
+      }
+    },
+    {
+      "capacity": 8,
+      "policies": {
+        "multiclass": {
+          "checks": 50132,
+          "hits": 25455,
+          "early": 2950,
+          "slot_checks": 6234,
+          "slot_hits": 2778,
+          "slot_early": 341
+        },
+        "incumbent": {
+          "checks": 50132,
+          "hits": 24775,
+          "early": 3135,
+          "slot_checks": 6234,
+          "slot_hits": 2716,
+          "slot_early": 367
+        },
+        "pooled_history": {
+          "checks": 50132,
+          "hits": 22372,
+          "early": 2466,
+          "slot_checks": 6234,
+          "slot_hits": 2416,
+          "slot_early": 274
+        }
+      }
+    },
+    {
+      "capacity": 9,
+      "policies": {
+        "multiclass": {
+          "checks": 56337,
+          "hits": 28091,
+          "early": 3337,
+          "slot_checks": 6205,
+          "slot_hits": 2636,
+          "slot_early": 387
+        },
+        "incumbent": {
+          "checks": 56337,
+          "hits": 27374,
+          "early": 3502,
+          "slot_checks": 6205,
+          "slot_hits": 2599,
+          "slot_early": 367
+        },
+        "pooled_history": {
+          "checks": 56337,
+          "hits": 24629,
+          "early": 2729,
+          "slot_checks": 6205,
+          "slot_hits": 2257,
+          "slot_early": 263
+        }
+      }
+    },
+    {
+      "capacity": 10,
+      "policies": {
+        "multiclass": {
+          "checks": 62513,
+          "hits": 30653,
+          "early": 3665,
+          "slot_checks": 6176,
+          "slot_hits": 2562,
+          "slot_early": 328
+        },
+        "incumbent": {
+          "checks": 62513,
+          "hits": 29896,
+          "early": 3856,
+          "slot_checks": 6176,
+          "slot_hits": 2522,
+          "slot_early": 354
+        },
+        "pooled_history": {
+          "checks": 62513,
+          "hits": 26872,
+          "early": 2982,
+          "slot_checks": 6176,
+          "slot_hits": 2243,
+          "slot_early": 253
+        }
+      }
+    },
+    {
+      "capacity": 11,
+      "policies": {
+        "multiclass": {
+          "checks": 68656,
+          "hits": 33100,
+          "early": 4033,
+          "slot_checks": 6143,
+          "slot_hits": 2447,
+          "slot_early": 368
+        },
+        "incumbent": {
+          "checks": 68656,
+          "hits": 32344,
+          "early": 4177,
+          "slot_checks": 6143,
+          "slot_hits": 2448,
+          "slot_early": 321
+        },
+        "pooled_history": {
+          "checks": 68656,
+          "hits": 29049,
+          "early": 3247,
+          "slot_checks": 6143,
+          "slot_hits": 2177,
+          "slot_early": 265
+        }
+      }
+    },
+    {
+      "capacity": 12,
+      "policies": {
+        "multiclass": {
+          "checks": 74767,
+          "hits": 35518,
+          "early": 4378,
+          "slot_checks": 6111,
+          "slot_hits": 2418,
+          "slot_early": 345
+        },
+        "incumbent": {
+          "checks": 74767,
+          "hits": 34709,
+          "early": 4491,
+          "slot_checks": 6111,
+          "slot_hits": 2365,
+          "slot_early": 314
+        },
+        "pooled_history": {
+          "checks": 74767,
+          "hits": 31218,
+          "early": 3494,
+          "slot_checks": 6111,
+          "slot_hits": 2169,
+          "slot_early": 247
+        }
+      }
+    },
+    {
+      "capacity": 13,
+      "policies": {
+        "multiclass": {
+          "checks": 80838,
+          "hits": 37773,
+          "early": 4714,
+          "slot_checks": 6071,
+          "slot_hits": 2255,
+          "slot_early": 336
+        },
+        "incumbent": {
+          "checks": 80838,
+          "hits": 36940,
+          "early": 4813,
+          "slot_checks": 6071,
+          "slot_hits": 2231,
+          "slot_early": 322
+        },
+        "pooled_history": {
+          "checks": 80838,
+          "hits": 33285,
+          "early": 3723,
+          "slot_checks": 6071,
+          "slot_hits": 2067,
+          "slot_early": 229
+        }
+      }
+    },
+    {
+      "capacity": 14,
+      "policies": {
+        "multiclass": {
+          "checks": 86861,
+          "hits": 39919,
+          "early": 5060,
+          "slot_checks": 6023,
+          "slot_hits": 2146,
+          "slot_early": 346
+        },
+        "incumbent": {
+          "checks": 86861,
+          "hits": 39162,
+          "early": 5122,
+          "slot_checks": 6023,
+          "slot_hits": 2222,
+          "slot_early": 309
+        },
+        "pooled_history": {
+          "checks": 86861,
+          "hits": 35304,
+          "early": 3948,
+          "slot_checks": 6023,
+          "slot_hits": 2019,
+          "slot_early": 225
+        }
+      }
+    },
+    {
+      "capacity": 15,
+      "policies": {
+        "multiclass": {
+          "checks": 92798,
+          "hits": 42084,
+          "early": 5373,
+          "slot_checks": 5937,
+          "slot_hits": 2165,
+          "slot_early": 313
+        },
+        "incumbent": {
+          "checks": 92798,
+          "hits": 41182,
+          "early": 5428,
+          "slot_checks": 5937,
+          "slot_hits": 2020,
+          "slot_early": 306
+        },
+        "pooled_history": {
+          "checks": 92798,
+          "hits": 37312,
+          "early": 4171,
+          "slot_checks": 5937,
+          "slot_hits": 2008,
+          "slot_early": 223
+        }
+      }
+    },
+    {
+      "capacity": 16,
+      "policies": {
+        "multiclass": {
+          "checks": 98687,
+          "hits": 44172,
+          "early": 5639,
+          "slot_checks": 5889,
+          "slot_hits": 2088,
+          "slot_early": 266
+        },
+        "incumbent": {
+          "checks": 98687,
+          "hits": 43302,
+          "early": 5722,
+          "slot_checks": 5889,
+          "slot_hits": 2120,
+          "slot_early": 294
+        },
+        "pooled_history": {
+          "checks": 98687,
+          "hits": 39205,
+          "early": 4367,
+          "slot_checks": 5889,
+          "slot_hits": 1893,
+          "slot_early": 196
+        }
+      }
+    },
+    {
+      "capacity": 17,
+      "policies": {
+        "multiclass": {
+          "checks": 104485,
+          "hits": 46119,
+          "early": 5927,
+          "slot_checks": 5798,
+          "slot_hits": 1947,
+          "slot_early": 288
+        },
+        "incumbent": {
+          "checks": 104485,
+          "hits": 45314,
+          "early": 5969,
+          "slot_checks": 5798,
+          "slot_hits": 2012,
+          "slot_early": 247
+        },
+        "pooled_history": {
+          "checks": 104485,
+          "hits": 41046,
+          "early": 4555,
+          "slot_checks": 5798,
+          "slot_hits": 1841,
+          "slot_early": 188
+        }
+      }
+    },
+    {
+      "capacity": 18,
+      "policies": {
+        "multiclass": {
+          "checks": 110207,
+          "hits": 48035,
+          "early": 6205,
+          "slot_checks": 5722,
+          "slot_hits": 1916,
+          "slot_early": 278
+        },
+        "incumbent": {
+          "checks": 110207,
+          "hits": 47205,
+          "early": 6224,
+          "slot_checks": 5722,
+          "slot_hits": 1891,
+          "slot_early": 255
+        },
+        "pooled_history": {
+          "checks": 110207,
+          "hits": 42919,
+          "early": 4733,
+          "slot_checks": 5722,
+          "slot_hits": 1873,
+          "slot_early": 178
+        }
+      }
+    },
+    {
+      "capacity": 19,
+      "policies": {
+        "multiclass": {
+          "checks": 115816,
+          "hits": 49821,
+          "early": 6478,
+          "slot_checks": 5609,
+          "slot_hits": 1786,
+          "slot_early": 273
+        },
+        "incumbent": {
+          "checks": 115816,
+          "hits": 49010,
+          "early": 6480,
+          "slot_checks": 5609,
+          "slot_hits": 1805,
+          "slot_early": 256
+        },
+        "pooled_history": {
+          "checks": 115816,
+          "hits": 44645,
+          "early": 4933,
+          "slot_checks": 5609,
+          "slot_hits": 1726,
+          "slot_early": 200
+        }
+      }
+    },
+    {
+      "capacity": 20,
+      "policies": {
+        "multiclass": {
+          "checks": 121301,
+          "hits": 51651,
+          "early": 6731,
+          "slot_checks": 5485,
+          "slot_hits": 1830,
+          "slot_early": 253
+        },
+        "incumbent": {
+          "checks": 121301,
+          "hits": 50748,
+          "early": 6742,
+          "slot_checks": 5485,
+          "slot_hits": 1738,
+          "slot_early": 262
+        },
+        "pooled_history": {
+          "checks": 121301,
+          "hits": 46317,
+          "early": 5118,
+          "slot_checks": 5485,
+          "slot_hits": 1672,
+          "slot_early": 185
+        }
+      }
+    }
+  ],
+  "period": [
+    "2024-06-26",
+    "2024-07-02"
+  ],
+  "sample": false
+}

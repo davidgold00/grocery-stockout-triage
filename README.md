@@ -1,29 +1,62 @@
 # Fresh Grocery Stockout Triage
 
-**Which 10 products should a grocery operations manager check at 9 a.m.?** Rank products that were still in stock at 8 a.m. so the same number of checks finds more products that run out later, while there is still time to investigate.
+Fresh grocery teams have limited time for inventory checks. Each shift needs to prioritize products that are likely to run out while there is still time to verify stock or arrange replenishment. This project uses machine learning to allocate a fixed number of checks to those products.
 
-## Result: 6.3 more impending stockouts per 100 checks
+**Same 62,513 checks. 757 more stockouts flagged with time to act.** In a historical replay across 898 locations, the model found **49.03 later stockouts per 100 checks**, up from **47.82** for the refit previous model. It also flagged **191 fewer cases that ran out too early**.
 
-| Queue | Observed later stockouts | Checks | Hits per 100 checks |
-|---|---:|---:|---:|
-| Predictive ranking | 77,668 | 142,922 | 54.34 |
-| Recent same-window stockout rate | 68,634 | 142,922 | 48.02 |
-| Recent broad-window stockout rate | 67,786 | 142,922 | 47.43 |
+[Review the labor-budget analysis](results/labor_budget.md) · [Follow the AI workflow](#ai-workflow) · [Open a real review card](#open-a-real-review-card)
 
-The predictive queue found **9,034 more recorded stockouts** than the stronger simple rule in the June 10–25, 2024 replay. The difference was **6.32 per 100 checks** (95% store-bootstrap interval: 6.04 to 6.62, conditional on these dates). Precision was higher at 809 of 898 locations. At the same capacity, the model covered 30.5% of all eligible events versus 27.0% for the benchmark. It also selected more products that stocked out too soon to count (9,414 versus 6,465). See the [counts and period breakdown](results/metrics.json) and [evaluation protocol](protocol.md).
+## What improved at the same workload
 
-These are **retrospective prioritization results** from one retailer's anonymized fulfillment locations, not stockouts prevented, savings, or evidence that the system generalizes to a different retailer. Hourly annotations give nominal lead time, not a precise onset. The model does not observe replenishment feasibility, costs, unfilled demand, waste, or the effect of manager action. Most eligible events still go unflagged at this capacity.
+Each policy gets up to **ten checks per location per day**. The workload is measured in checks. A hit is a product whose first observed stockout comes in the 11:00–20:00 slots, at least two hours after the 09:00 review by the hourly labels.
 
-## Data and decision
+| Queue | Later stockouts flagged | Hits per 100 checks | Cases that ran out at 09:00–10:00 |
+| --- | ---: | ---: | ---: |
+| **LightGBM queue** | **30,653** | **49.03** | **3,665** |
+| Refit previous model | 29,896 | 47.82 | 3,856 |
+| Pooled historical rule | 26,872 | 42.99 | 2,982 |
 
-- **Observed:** [Dingdong's FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), real anonymized fresh-retail records with hourly availability and normalized sales. No synthetic training or test sales.
-- **Decision:** At 09:00, allocate up to 10 checks per location across products recorded in stock at 08:00. A hit is a first subsequent stockout in the 11:00–20:00 slots.
-- **Predictive layer:** A histogram gradient booster uses only data through 08:00 and lagged history. Decision-day weather, promotions, and complete-day sales do not enter. Both rules and the model get the same check capacity; rule selection uses a separate validation period.
-- **AI review layer:** An optional local language model looks up bounded evidence for a queued case, requests the blocks it needs, and returns a cited recommendation or abstains. It cannot change the ranking, change inventory, or infer a proven cause. A person decides what to do. This layer did not produce the backtest gain, and its reviewer value is **not yet measured**.
+LightGBM changed **10,884 checks**, about one in six. Its new picks contained **5,151** later stockouts. The picks they replaced contained **4,394**. Those swaps account for the 757 additional hits at the same workload. The gain was **1.21 hits per 100 checks** over the refit model, with a 95% paired store interval of **0.99 to 1.44** conditional on the replay dates.
 
-## Reproduce
+The replay uses June 26–July 2, 2024 from Dingdong’s anonymized online fresh-grocery network. The public data contain hourly sales and stock flags. A retailer pilot would measure the time spent checking, feasible interventions, and the resulting change in availability. [Data source](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) · [Evaluation and limitations](results/followup.md)
 
-Use Python 3.12. Download the original training parquet directly rather than committing the source file.
+## What the budget buys
+
+The full replay tests caps from **one to twenty checks per location-day**. Ten was the lowest cap at which LightGBM reached the previous model’s ten-check hit total. At nine, LightGBM surfaced **1,805 fewer** later stockouts than the previous model at ten. Adding an eleventh slot to the LightGBM queue surfaced **2,447 extra hits across 6,143 additional checks**. This gives staff a benchmark for the return on a larger check budget.
+
+The recommended starting point is a **shadow pilot at the existing ten-check budget**, logging confirmed availability, time to check, and the next feasible action. The replay measures how often that budget finds stockouts with time to investigate. [Full budget curve](results/labor_budget.json)
+
+## AI workflow
+
+```mermaid
+flowchart LR
+    input["Sales and stock history through 08:00"] --> model["LightGBM estimates early and later risk"]
+    model --> queue["Rank and cap checks per location"]
+    model --> evidence["Explain each selected score"]
+    queue --> cards["Staff review the selected cases"]
+    evidence --> cards
+```
+
+1. **Build the 08:00 snapshot.** Use morning sales and stock flags and prior product and location histories for eligible products still in stock. [Feature code](stockout_features.py)
+2. **Predict stockout timing.** Calibrated LightGBM estimates early risk (09:00–10:00), later risk (11:00–20:00), and the chance of neither event. The model is fit and calibrated before the publisher holdout. [Model and evaluation code](followup.py) · [Protocol](followup_protocol.md)
+3. **Allocate the checks.** Rank by later risk for the two-hour response window. A stricter queue subtracts a penalty for early risk. At the four-hour cutoff it surfaced 121 more usable cases and 583 fewer too-early cases than the standard LightGBM queue. [Lead-time audit](results/followup.md#where-the-queue-helps)
+4. **Review with evidence.** The card shows time-window probabilities, observed signals, and the strongest contributors to the model score. Staff can verify current stock and the next planned replenishment. [Review code](review.py)
+
+## Open a real review card
+
+On June 26, SKU 600 ranked first at location 0. The forecast was **63.0% later risk** and **1.5% early risk**. Recent SKU stockouts across locations and the last observed stockout flag increased its score. The published case runs with Python’s standard library.
+
+```sh
+python review.py F001 --cases results/predictions.csv --mode card
+```
+
+[Standard queue](results/predictions.csv) · [Stricter queue for the same location-days](results/alternate_predictions.csv)
+
+The deterministic card is the default. An optional local Qwen model proposes a check and cites the forecast plus one observed field. It returned 18 valid, cited proposals on 18 replay cases and suggested the same replenishment check each time. A blinded study would measure whether its suggestions improve staff decisions or review time. [Local model benchmark and traces](results/review_audit.md)
+
+## Reproduce the results
+
+Use Python 3.12. The replay checks the input hashes and writes both forecast queues, the holdout metrics, and the labor-budget curve.
 
 ```sh
 python -m venv .venv
@@ -31,14 +64,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 mkdir -p data
 curl -fL https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet -o data/train.parquet
-OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python backtest.py
+curl -fL https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet -o data/eval.parquet
 python -m unittest -v
-python review.py
-python review.py R001
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python followup.py --out .tmp/replay
 ```
 
-The run checks the publisher file's SHA-256, then exports aggregate results, predecision review cases and a separate local outcome key. For a smoke run use `python backtest.py --sample --out /tmp/stockout-smoke` to avoid overwriting full-run results.
+[Holdout metrics](results/followup_metrics.json) · [Decision audit](results/decision_audit.json) · [Original replay](results/metrics.json)
 
-With a local Ollama server running and the model present, try `python review.py R001 --mode agent --model qwen2.5:3b`. Without a model, baseline mode exposes the same evidence for manual review. The tests verify tool restrictions, citations and abstention with scripted responses, not model accuracy. To test actual AI value, counterbalance real cases across both workflows and compare correct dispositions, supported claims and elapsed review time. The predeclared target is 20% faster at no loss in correctness. An independent review study and a retailer pilot are distinct next steps.
-
-**Data credit:** Dingdong-Inc, FreshRetailNet-50K v1.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Wang et al. (2025)](https://arxiv.org/abs/2505.16319). The replay derives features, outcomes and review examples from the publisher file.
+Data credit goes to Dingdong-Inc for FreshRetailNet-50K v1.0, distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Wang et al. (2025)](https://arxiv.org/abs/2505.16319)
