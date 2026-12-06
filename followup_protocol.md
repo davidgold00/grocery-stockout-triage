@@ -1,0 +1,38 @@
+# Publisher holdout protocol
+
+At 09:00, choose up to ten products per location for an availability check. Eligible products were observed in stock in the 08:00 slot and have at least seven prior recorded days in the preceding 14 calendar days. A hit means the first subsequent flagged stockout falls in the 11:00–20:00 slots. A first flag at 09:00 or 10:00 consumes an early check. The hourly labels give nominal lead time.
+
+## Time split
+
+| Stage | Dates in 2024 | Use |
+| --- | --- | --- |
+| Initial fit | Through May 26 | Fit all statistical policies |
+| Policy selection | May 27–June 9 | Freeze one challenger and one transparent rule |
+| Refit | Through June 9 | Update the incumbent and challengers at the same cutoff |
+| Calibration | June 10–25 | Fit one temperature per LightGBM classifier |
+| Publisher follow-up | After June 25 | Replay the frozen policies and conditional gate |
+
+Both publisher files are checked by SHA-256 and checked for adjacent ranges, duplicate location–product–date rows and complete hourly arrays. Fit and calibration never read labels from the final block. Earlier holdout dates become lagged observations when predicting later holdout dates, as they would in a daily operation. The binary classifier's temperature scaling preserves its ranking. Multiclass temperature scaling preserves the sum of the three outcome probabilities and changes individual risk estimates. Policy definitions and the calibration procedure are fixed before the final replay.
+
+## What the models know
+
+DuckDB uses slots 06:00–08:00 for same-day inputs. It constructs calendar-day windows ending on the previous date for sales, stockout history, and cross-location and cross-SKU priors. Earlier discounted prices are present as normalized discount rates. Current-day weather, promotions, complete-day sales, and outcomes are outside the predictors. Anonymized location and product IDs join histories and break score ties. The estimators do not use the raw location and product IDs. The dataset contains normalized sales and an availability flag. It has no usable unit economics, inventory quantities, replenishment schedules or intervention outcomes.
+
+## Policies and workload
+
+- The two original rules use recent broad-window and 11:00–20:00 flag frequency. A pooled rule combines a location–SKU's history on comparable days with a SKU-wide prior weighted like five observations.
+- The incumbent uses the original histogram gradient booster, refit through June 9. It ranks by predicted 11:00–20:00 risk.
+- The binary LightGBM model adds 7-day trends, comparable-day counts, SKU and location priors, matching weekdays and more morning detail. Its score is the predicted action-window probability.
+- The multiclass LightGBM model estimates no hit in either window, an action-window hit, and an early stockout as mutually exclusive outcomes. Its risk-only policy ranks by action-window probability. Its lead-time-aware policy ranks by `P(action window) − 0.25 × P(early)`.
+
+All policies take the same top-`k` checks within each location-day. With additive expected value, equal review cost and a fixed check budget, this ranks cases directly by their estimated contribution to the objective. The 0.25 weight gives four early checks the same penalty as one actionable-window hit. It is an explicit project convention. The report shows what happens to the same queues under weights of 0, 0.25, 0.5 and 1, and how changing the capacity affects hits and coverage. Currency valuation would require retailer data.
+
+Select by `hits − 0.25 × early checks` per 100 checks on May 27–June 9. Report checks, hits, early checks, event coverage, each date's lift, paired store-bootstrap intervals and probability reliability on the publisher holdout. The store intervals are conditional on this one week and do not account for shocks shared by locations. They do not establish performance across seasons or retailers.
+
+Recommend a shadow pilot for the challenger only if it adds at least five hits per 100 checks versus the selected transparent rule, and the lower bounds on adjusted utility lift are positive versus both that rule and the refit incumbent. Otherwise retain the incumbent and gather more data. A shadow pilot logs the forecasts, review time, confirmed availability, feasible action and subsequent outcomes while preserving the existing replenishment process. Measuring prevented stockouts and waste requires intervention data and randomized assignment, ideally by non-overlapping store-day or store-week clusters to limit spillover.
+
+## Case review
+
+The export contains predecision evidence for six anonymized locations on the first holdout day. The rank and action-window probability come from the selected policy. The early probability comes from the multiclass model. The two local drivers are exact LightGBM contribution values for the raw action score and can be positive or negative. They can explain why the model scored a particular case and cannot establish why a product ran out. A unit of contribution is neither a probability point nor a unit of demand. The separately written grading file is excluded from version control and published workflow artifacts.
+
+The optional local agent can choose an allowed disposition and cite retrieved fields. The rendered card and values are generated from the evidence, with no unrestricted free-text rationale for follow-up cases. A review experiment should assign cases to each workflow in balanced order with blinded grading, measuring elapsed review time, evidence accuracy, and agreement with a prespecified disposition rubric. The historical labels establish stockout timing but do not grade whether checking a shelf or the replenishment plan was operationally appropriate.

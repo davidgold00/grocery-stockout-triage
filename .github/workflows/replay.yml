@@ -29,6 +29,37 @@ jobs:
           curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet -o data/train.parquet
           curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet -o data/eval.parquet
           python followup.py --out .tmp/replay
+      - name: Verify published counts and render the review card
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          archived = Path("results/followup_metrics.json")
+          if archived.exists():
+              expected = json.loads(archived.read_text())
+              actual = json.loads(Path(".tmp/replay/followup_metrics.json").read_text())
+              for policy, row in actual["publisher_eval"].items():
+                  for field in ("checks", "hits", "near"):
+                      assert row[field] == expected["publisher_eval"][policy][field], (policy, field)
+              for field in ("selected_challenger", "selected_rule", "decision"):
+                  assert actual[field] == expected[field], field
+          PY
+          python review.py F001 --cases .tmp/replay/predictions.csv --mode card
+      - name: Reproduce the original replay
+        run: |
+          python backtest.py --out .tmp/original
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          actual = json.loads(Path(".tmp/original/metrics.json").read_text())
+          expected = json.loads(Path("results/metrics.json").read_text())
+          assert actual["baseline"] == expected["baseline"]
+          for policy, row in actual["test"].items():
+              for field in ("checks", "hits", "near"):
+                  assert row[field] == expected["test"][policy][field], (policy, field)
+          PY
       - name: Record verified results
         run: |
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
