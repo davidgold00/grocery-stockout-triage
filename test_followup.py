@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from backtest import queue
-from decision_audit import swap_audit, timing_counts
+from decision_audit import labor_budget_frontier, swap_audit, timing_counts, with_queue_positions
 from followup import compare_queues, fit_temperature, recommend
 from review import assess, assess_evidence_first
 from stockout_features import NEW_FEATURES, SQL
@@ -128,6 +128,21 @@ class FollowupChecks(unittest.TestCase):
         self.assertEqual(audit["added"], {"checks": 1, "hits": 1, "early": 0})
         self.assertEqual((audit["extra_hits"], audit["extra_early"]), (1, -1))
         self.assertEqual(timing_counts(frame, 13), {"checks": 4, "hits": 1, "early": 2})
+
+    def test_labor_frontier_counts_marginal_slots_and_uses_actual_checks(self):
+        frame = pd.DataFrame({
+            "store_id": [1, 1, 2], "day": pd.to_datetime(["2024-06-26"] * 3),
+            "product_id": [1, 2, 3], "y": [True, False, True], "near": [False, True, False],
+        })
+        a = with_queue_positions(queue(frame, [1, 0, 1], capacity=2))
+        b = with_queue_positions(queue(frame, [0, 1, 1], capacity=2))
+        result = labor_budget_frontier({"ai": a, "incumbent": b}, "ai", 2, 3)
+        first, second, third = [row["policies"]["ai"] for row in result["frontier"]]
+        self.assertEqual((first["checks"], second["checks"], third["checks"]), (2, 3, 3))
+        self.assertEqual((first["hits"], second["slot_hits"], second["slot_early"]), (2, 0, 1))
+        self.assertEqual(third["slot_checks"], 0)
+        self.assertEqual(result["incumbent_hits_at_baseline_capacity"], 2)
+        self.assertEqual(result["smallest_matching_capacity"], 1)
 
     def test_temperature_moves_overconfident_predictions_toward_uniformity(self):
         raw = np.tile([4.0, 0.0, 0.0], (6, 1))

@@ -81,6 +81,43 @@ def location_audit(challenger, incumbent):
     }
 
 
+def with_queue_positions(queue):
+    return queue.assign(queue_position=queue.groupby(LOCATION_DAY, sort=False).cumcount() + 1)
+
+
+def labor_budget_frontier(queues, selected_policy, baseline_capacity, maximum_capacity):
+    """Measure the yield of each additional review slot in the same ranked queues."""
+    selected = queues[selected_policy]
+    slots = range(1, maximum_capacity + 1)
+    by_policy = {}
+    for policy, queue in queues.items():
+        same_exposure(selected, queue)
+        by_policy[policy] = (queue.groupby("queue_position")
+                             .agg(checks=("y", "size"), hits=("y", "sum"), early=("near", "sum"))
+                             .reindex(slots, fill_value=0)
+                             .astype(int))
+
+    rows = []
+    for cap in slots:
+        policies = {}
+        for name, by_slot in by_policy.items():
+            total = by_slot.loc[:cap].sum()
+            added = by_slot.loc[cap]
+            policies[name] = {
+                "checks": int(total.checks), "hits": int(total.hits), "early": int(total.early),
+                "slot_checks": int(added.checks), "slot_hits": int(added.hits),
+                "slot_early": int(added.early),
+            }
+        rows.append({"capacity": cap, "policies": policies})
+
+    target = rows[baseline_capacity - 1]["policies"]["incumbent"]["hits"]
+    match = next((row["capacity"] for row in rows
+                  if row["policies"][selected_policy]["hits"] >= target), None)
+    return {"baseline_capacity": baseline_capacity, "selected_policy": selected_policy,
+            "incumbent_hits_at_baseline_capacity": target,
+            "smallest_matching_capacity": match, "frontier": rows}
+
+
 def build_decision_audit(queues, winner, rule, calibration, dates, capacity, sample):
     """Explain case swaps, lead-time sensitivity, and where the gain concentrates."""
     challenger = queues[winner]

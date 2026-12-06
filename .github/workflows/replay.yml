@@ -51,6 +51,16 @@ jobs:
           published_audit = Path("results/decision_audit.json")
           if published_audit.exists():
               assert audit == json.loads(published_audit.read_text())
+          labor = json.loads(Path(".tmp/replay/labor_budget.json").read_text())
+          baseline = labor["frontier"][labor["baseline_capacity"] - 1]["policies"]
+          for policy, counts in baseline.items():
+              expected_policy = actual["publisher_eval"][policy]
+              assert (counts["checks"], counts["hits"], counts["early"]) == (
+                  expected_policy["checks"], expected_policy["hits"], expected_policy["near"]
+              ), policy
+          published_labor = Path("results/labor_budget.json")
+          if published_labor.exists():
+              assert labor == json.loads(published_labor.read_text())
           published_alternate = Path("results/alternate_predictions.csv")
           if published_alternate.exists():
               assert published_alternate.read_bytes() == Path(".tmp/replay/alternate_predictions.csv").read_bytes()
@@ -98,6 +108,7 @@ jobs:
           path: |
             .tmp/replay/followup_metrics.json
             .tmp/replay/decision_audit.json
+            .tmp/replay/labor_budget.json
             .tmp/replay/predictions.csv
             .tmp/replay/alternate_predictions.csv
           if-no-files-found: error

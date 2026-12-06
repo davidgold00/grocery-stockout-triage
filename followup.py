@@ -9,7 +9,7 @@ from scipy.special import expit, softmax
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from backtest import FEATURES, metrics, queue
-from decision_audit import build_decision_audit, same_exposure
+from decision_audit import build_decision_audit, labor_budget_frontier, same_exposure, with_queue_positions
 from stockout_features import NEW_FEATURES, load_followup
 
 CAPACITY = 10
@@ -247,11 +247,17 @@ def run(train, eval_file, out, sample):
     vs_rule = compare_queues(queues[winner], queues[rule])
     vs_current = compare_queues(queues[winner], queues["incumbent"])
     incumbent_vs_rule = compare_queues(queues["incumbent"], queues[rule])
-    sensitivity = {}
-    for capacity in (5, 10, 15, 20):
-        policies = (winner, "incumbent", rule)
-        capacity_queues = take_queues(test, {k: test_scores[k] for k in policies}, capacity)
-        sensitivity[str(capacity)] = {k: summarize(q, test) for k, q in capacity_queues.items()}
+    budget_policies = (winner, "incumbent", rule)
+    largest_budget = 20
+    ranked = {name: with_queue_positions(q) for name, q in take_queues(
+        test, {k: test_scores[k] for k in budget_policies}, largest_budget,
+    ).items()}
+    sensitivity = {
+        str(capacity): {name: summarize(q[q.queue_position.le(capacity)], test)
+                        for name, q in ranked.items()}
+        for capacity in (5, 10, 15, largest_budget)
+    }
+    labor = labor_budget_frontier(ranked, winner, CAPACITY, largest_budget)
     valuations = {
         str(cost): {
             name: 100 * (result["hits"] - cost * result["near"]) / result["checks"]
@@ -293,6 +299,8 @@ def run(train, eval_file, out, sample):
         queues, winner, rule, calibration, report["periods"]["publisher_eval"], CAPACITY, sample,
     )
     (out / "decision_audit.json").write_text(json.dumps(audit, indent=2, allow_nan=False) + "\n")
+    labor.update(period=report["periods"]["publisher_eval"], sample=sample)
+    (out / "labor_budget.json").write_text(json.dumps(labor, indent=2, allow_nan=False) + "\n")
     is_binary = winner == "pooled_binary"
     export_cases(out, queues[winner], test, p_binary if is_binary else p_multi[:, 1],
                  p_multi[:, 2], winner, binary if is_binary else multi)
