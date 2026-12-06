@@ -1,0 +1,81 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import duckdb
+import numpy as np
+import pandas as pd
+
+from backtest import queue
+from followup import compare_queues, fit_temperature, recommend
+from stockout_features import NEW_FEATURES, SQL
+
+
+class FollowupChecks(unittest.TestCase):
+    def test_point_in_time_and_stockout_boundaries(self):
+        with tempfile.TemporaryDirectory() as directory, duckdb.connect() as db:
+            path = Path(directory) / "panel.parquet"
+            db.execute("""
+                create table panel as
+                select store_id, 9 as product_id, 2 as first_category_id,
+                       date '2024-06-17' + cast(offset_days as integer) as dt,
+                       list_transform(range(24), h -> case when h = 8 then 2.0
+                           when h = 9 then 100.0 else 0.0 end) as hours_sale,
+                       list_transform(range(24), h -> cast(
+                           (offset_days < 7 and h = 11) or
+                           (offset_days = 8 and store_id = 1 and h in (9, 11)) or
+                           (offset_days = 8 and store_id = 2 and h = 20) or
+                           (offset_days = 9 and h = 21) or
+                           (offset_days = 10 and h in (8, 11)) as integer)
+                       ) as hours_stock_status,
+                       case when offset_days = 8 then 77.0 else 3.0 end as sale_amount,
+                       0.8 as discount, 0 as activity_flag, 0 as precpt
+                from range(11) as d(offset_days), range(1, 3) as s(store_id)
+            """)
+            db.table("panel").write_parquet(str(path))
+            frame = db.execute(SQL, [[str(path)], 1, 1]).df().sort_values(["day", "store_id"])
+            db.execute("""update panel set hours_stock_status = list_transform(range(24), h -> 0),
+                       sale_amount = 999.0 where dt = date '2024-06-25'""")
+            changed_path = Path(directory) / "changed.parquet"
+            db.table("panel").write_parquet(str(changed_path))
+            changed = db.execute(SQL, [[str(changed_path)], 1, 1]).df().sort_values(["day", "store_id"])
+        today = frame[frame.day.eq("2024-06-25")]
+        self.assertEqual(today.y.tolist(), [False, True])
+        self.assertEqual(today.near.tolist(), [True, False])
+        self.assertEqual(today.early_sales.tolist(), [2, 2])
+        self.assertEqual(today.day_sales_avg.tolist(), [3, 3])
+        self.assertEqual(today.product_window_14d.tolist(), [.875, .875])
+        pd.testing.assert_frame_equal(
+            today[NEW_FEATURES].reset_index(drop=True),
+            changed[changed.day.eq("2024-06-25")][NEW_FEATURES].reset_index(drop=True),
+        )
+        self.assertFalse(frame[frame.day.eq("2024-06-26")].y.any())
+        self.assertFalse(frame.day.eq("2024-06-27").any())
+
+    def test_comparison_checks_location_days(self):
+        frame = pd.DataFrame({
+            "store_id": [1, 1, 1, 1], "day": pd.to_datetime(["2024-06-26"] * 2 + ["2024-06-27"] * 2),
+            "product_id": [1, 2, 1, 2], "y": [True, False, True, False],
+            "near": [False, True, False, True],
+        })
+        a = queue(frame, [1, 0, 1, 0], capacity=1)
+        b = queue(frame, [0, 1, 0, 1], capacity=1)
+        comparison = compare_queues(a, b)
+        self.assertEqual(comparison["extra_hits"], 2)
+        self.assertEqual(comparison["conditional_store_bootstrap_utility_95"], [125, 125])
+        with self.assertRaisesRegex(ValueError, "location-day"):
+            compare_queues(a, frame.iloc[:2])
+
+    def test_shadow_gate_requires_incremental_utility(self):
+        clear = {"hits_per_100_gain": 8, "conditional_store_bootstrap_utility_95": [1, 2]}
+        uncertain = {"hits_per_100_gain": 8, "conditional_store_bootstrap_utility_95": [-1, 2]}
+        self.assertEqual(recommend(clear, clear), "shadow_pilot_challenger")
+        self.assertEqual(recommend(clear, uncertain), "retain_incumbent_collect_more_data")
+
+    def test_temperature_moves_overconfident_predictions_toward_uniformity(self):
+        raw = np.tile([4.0, 0.0, 0.0], (6, 1))
+        self.assertGreater(fit_temperature(raw, np.array([0, 1, 2, 0, 1, 2])), 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()

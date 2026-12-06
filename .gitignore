@@ -5,3 +5,5 @@ data/
 .env.*
 *.log
 results/review_outcomes.csv
+results/followup_outcomes.csv
+.tmp/

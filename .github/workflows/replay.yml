@@ -1,0 +1,52 @@
+name: Verify stockout replay
+on:
+  push:
+    branches:
+      - main
+      - stockout-policy-followup
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - name: Download and replay publisher data
+        run: |
+          mkdir -p data
+          curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet -o data/train.parquet
+          curl -fsSL --retry 4 https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet -o data/eval.parquet
+          python followup.py --out .tmp/replay
+      - name: Record verified results
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          r = json.loads(Path(".tmp/replay/followup_metrics.json").read_text())
+          print(f"Publisher holdout decision: `{r['decision']}`")
+          print()
+          print("| Policy | Checks | Hits | Hits / 100 | Early / 100 | Utility / 100 |")
+          print("| --- | ---: | ---: | ---: | ---: | ---: |")
+          for name, row in r["publisher_eval"].items():
+              print(f"| {name} | {row['checks']:,} | {row['hits']:,} | {row['hits_per_100']:.2f} | {row['near_per_100']:.2f} | {row['utility_per_100']:.2f} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-stockout-replay
+          path: |
+            .tmp/replay/followup_metrics.json
+            .tmp/replay/predictions.csv
+          if-no-files-found: error
