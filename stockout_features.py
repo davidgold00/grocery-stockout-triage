@@ -97,6 +97,7 @@ from lagged l
 join product_history ph on l.product_id = ph.product_id and l.obs_date = ph.obs_date
 join store_history sh on l.store_id = sh.store_id and l.obs_date = sh.obs_date
 where eligible and n_history >= 7
+order by l.store_id, l.product_id, l.obs_date
 """
 
 

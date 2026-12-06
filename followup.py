@@ -264,6 +264,7 @@ def run(train, eval_file, out, sample):
     recommendation = "sample_run" if sample else recommend(vs_rule, vs_current)
     report = {
         "sample": sample, "data_sha256": digests,
+        "feature_order": ["store_id", "product_id", "day"],
         "periods": {
             "initial_fit_through": TRAIN_END, "selection": [SELECT_START, SELECT_END],
             "refit_through": SELECT_END, "calibration": [CAL_START, CAL_END],
