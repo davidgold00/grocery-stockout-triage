@@ -34,10 +34,12 @@ The [outcome-blind queues](results/predictions.csv) show 60 ranked cases with tw
 python review.py F001 --cases results/predictions.csv --mode card
 ```
 
-The optional local [review agent](review.py) can retrieve the risk, morning evidence, history and prior promotion records, then propose a check and show the cited values. It abstains on invalid responses or model failures. An analyst can accept or dismiss the proposed check. The forecast replay measures prioritization. A separate blinded comparison is needed to measure how the review agent affects time or correctness.
+The [alternate forecast queue](results/alternate_predictions.csv) shows the stricter policy for the same location-days. Open its top case with `python review.py A001 --cases results/alternate_predictions.csv --mode card`.
+
+The deterministic card is the default for review. The optional local model produced a valid forecast and context citation on **18 of 18** cases with a one-call schema, compared with **0 of 18** for the original tool-request workflow. It proposed the same replenishment check in all 18 cases. Leave the model optional and use a blinded reviewer study to test whether it helps people make better or faster decisions. [Local model audit](results/review_audit.md)
 
 ```sh
-python review.py F001 --cases results/predictions.csv --mode agent --model qwen2.5:3b
+python review.py F002 --cases results/predictions.csv --mode evidence-first --model qwen2.5:3b
 ```
 
 ## Reproduce
@@ -55,6 +57,6 @@ python -m unittest -v
 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python followup.py --out .tmp/replay
 ```
 
-The output includes the case fixture, a local outcome key, machine-readable evaluation and a [fixed-queue audit](results/decision_audit.json). The [holdout protocol](followup_protocol.md) specifies feature availability, model selection, operating scenarios and the pilot decision rule. The original June 10–25 replay remains reproducible with `python backtest.py --out .tmp/original`. Its model found 54.34 later stockouts per 100 checks versus 48.02 for the same-window rule. June 10–25 was used for calibration in the follow-up. [Original results](results/metrics.json) · [Original protocol](protocol.md)
+The output includes both forecast fixtures, separate local outcome keys, machine-readable evaluation and a [fixed-queue audit](results/decision_audit.json). The [holdout protocol](followup_protocol.md) specifies feature availability, model selection, operating scenarios and the pilot decision rule. The original June 10–25 replay remains reproducible with `python backtest.py --out .tmp/original`. Its model found 54.34 later stockouts per 100 checks versus 48.02 for the same-window rule. June 10–25 was used for calibration in the follow-up. [Original results](results/metrics.json) · [Original protocol](protocol.md)
 
 **Data credit** Dingdong-Inc, FreshRetailNet-50K v1.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Wang et al. (2025)](https://arxiv.org/abs/2505.16319). The project derives prediction features, outcome windows and case examples from the public records.

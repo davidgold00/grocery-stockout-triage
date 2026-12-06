@@ -1,0 +1,1485 @@
+{
+  "engine": "llama.cpp",
+  "model": "Qwen2.5-3B-Instruct-Q4_K_M",
+  "model_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "runtime": "llama.cpp b12977, x86-64 CPU, 4 threads",
+  "cases": [
+    "F002",
+    "F006",
+    "F009",
+    "F012",
+    "F016",
+    "F019",
+    "F022",
+    "F026",
+    "F029",
+    "F032",
+    "F036",
+    "F039",
+    "F042",
+    "F046",
+    "F049",
+    "F052",
+    "F056",
+    "F059"
+  ],
+  "ranks": [
+    2,
+    6,
+    9
+  ],
+  "summary": {
+    "tool_requests": {
+      "accepted": 0,
+      "abstained": 18,
+      "accepted_with_queue_and_context_citations": 0,
+      "proposed_actions": {},
+      "model_errors": 0,
+      "total_model_calls": 108,
+      "median_model_calls": 6.0,
+      "median_elapsed_seconds": 12.937999999999999
+    },
+    "evidence_first": {
+      "accepted": 18,
+      "abstained": 0,
+      "accepted_with_queue_and_context_citations": 18,
+      "proposed_actions": {
+        "check_replenishment": 18
+      },
+      "model_errors": 0,
+      "total_model_calls": 18,
+      "median_model_calls": 1.0,
+      "median_elapsed_seconds": 4.612
+    }
+  },
+  "both_accepted": 0,
+  "matched_actions_where_both_accepted": 0,
+  "trials": {
+    "tool_requests": [
+      {
+        "case_id": "F002",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 16.115,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\", \"order_history_F002\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\", \"order_history_F002\", \"promotion_F002\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\", \"order_history_F002\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F002\", \"stock_level_F002\", \"order_history_F002\", \"promotion_F002\"]}"
+        ]
+      },
+      {
+        "case_id": "F006",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 16.73,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\", \"order_history_F006\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\", \"order_history_F006\", \"supplier_reliability_F006\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\", \"order_history_F006\", \"supplier_reliability_F006\", \"customer_feedback_F006\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\", \"order_history_F006\", \"supplier_reliability_F006\", \"customer_feedback_F006\", \"morning_F006\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F006\", \"inventory_level_F006\", \"order_history_F006\", \"supplier_reliability_F006\", \"customer_feedback_F006\"]}"
+        ]
+      },
+      {
+        "case_id": "F009",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 11.37,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"customer_feedback\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"customer_feedback\", \"morning\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"customer_feedback\"]}"
+        ]
+      },
+      {
+        "case_id": "F012",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 12.101,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"queue_status\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"queue_status\", \"customer_feedback\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"stock_level\", \"order_history\", \"promotion_history\", \"queue_status\", \"customer_feedback\", \"morning_data\"]}"
+        ]
+      },
+      {
+        "case_id": "F016",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 14.333,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\", \"last_replenishment_time_F016\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\", \"last_replenishment_time_F016\", \"customer_feedback_F016\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\", \"last_replenishment_time_F016\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F016\", \"product_quantity_F016\", \"last_replenishment_time_F016\"]}"
+        ]
+      },
+      {
+        "case_id": "F019",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 11.315,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\", \"order_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\", \"order_history\", \"promotion_history\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\", \"order_history\", \"promotion_history\", \"queue_status\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\", \"order_history\", \"promotion_history\", \"queue_status\", \"customer_feedback\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position\", \"inventory_level\", \"order_history\", \"promotion_history\", \"queue_status\", \"customer_feedback\", \"morning_data\"]}"
+        ]
+      },
+      {
+        "case_id": "F022",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 13.164,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\", \"last_replenishment_time_F022\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\", \"last_replenishment_time_F022\", \"customer_feedback_F022\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\", \"last_replenishment_time_F022\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F022\", \"product_quantity_F022\"]}"
+        ]
+      },
+      {
+        "case_id": "F026",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 11.67,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F026\", \"product_quantity_F026\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F026\", \"product_quantity_F026\", \"last_replenishment_time_F026\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F026\", \"product_quantity_F026\", \"last_replenishment_time_F026\", \"customer_feedback_F026\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F026\", \"product_quantity_F026\", \"last_replenishment_time_F026\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F026\", \"product_quantity_F026\"]}",
+          "{\"action\":\"morning\",\n\"citations\":[\"history\", \"promotion\", \"queue\"]}"
+        ]
+      },
+      {
+        "case_id": "F029",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 13.096,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\", \"last_replenishment_time_F029\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\", \"last_replenishment_time_F029\", \"customer_feedback_F029\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\", \"last_replenishment_time_F029\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F029\", \"product_quantity_F029\"]}"
+        ]
+      },
+      {
+        "case_id": "F032",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 11.056,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\", \"recent_customer_reviews_F032\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\", \"customer_feedback_F032\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F032\", \"stock_level_F032\"]}"
+        ]
+      },
+      {
+        "case_id": "F036",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 12.639,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\", \"order_history_F036\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\", \"order_history_F036\", \"promotion_F036\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F036\", \"stock_level_F036\", \"order_history_F036\"]}"
+        ]
+      },
+      {
+        "case_id": "F039",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 14.102,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\", \"last_replenishment_F039\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\", \"last_replenishment_F039\", \"customer_feedback_F039\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\", \"last_replenishment_F039\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F039\", \"current_stock_F039\", \"last_replenishment_F039\"]}"
+        ]
+      },
+      {
+        "case_id": "F042",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 13.146,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\", \"last_replenishment_time_F042\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\", \"last_replenishment_time_F042\", \"customer_feedback_F042\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\", \"last_replenishment_time_F042\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F042\", \"product_quantity_F042\", \"last_replenishment_time_F042\", \"customer_feedback_F042\"]}"
+        ]
+      },
+      {
+        "case_id": "F046",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 13.038,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\", \"last_replenishment_time_F046\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\", \"last_replenishment_time_F046\", \"customer_feedback_F046\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\", \"last_replenishment_time_F046\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F046\", \"product_quantity_F046\", \"last_replenishment_time_F046\"]}"
+        ]
+      },
+      {
+        "case_id": "F049",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 12.472,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\", \"order_history_F049\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\", \"order_history_F049\", \"promotion_F049\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\", \"order_history_F049\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F049\", \"stock_level_F049\"]}"
+        ]
+      },
+      {
+        "case_id": "F052",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 10.595,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"product_name\", \"shelf_location\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_location\", \"product_name\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_location\", \"product_name\", \"product_quantity\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_location\", \"product_name\", \"product_quantity\", \"product_expiry\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_location\", \"product_name\", \"product_quantity\", \"product_expiry\", \"product_price\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_location\", \"product_name\", \"product_quantity\", \"product_expiry\", \"product_price\", \"promotion_status\"]}"
+        ]
+      },
+      {
+        "case_id": "F056",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 12.838,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\", \"last_replenishment_time_F056\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\", \"last_replenishment_time_F056\", \"customer_feedback_F056\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\", \"last_replenishment_time_F056\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F056\", \"product_quantity_F056\", \"last_replenishment_time_F056\"]}"
+        ]
+      },
+      {
+        "case_id": "F059",
+        "status": "abstained",
+        "trace": [],
+        "latency_seconds": 13.8,
+        "model_calls": 6,
+        "model_responses": [
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\", \"last_replenishment_time_F059\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\", \"last_replenishment_time_F059\", \"expiration_date_F059\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\", \"last_replenishment_time_F059\", \"expiration_date_F059\", \"customer_feedback_F059\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\", \"last_replenishment_time_F059\"]}",
+          "{\"action\":\"check_shelf|check_replenishment|monitor\",\n\"citations\":[\"shelf_position_F059\", \"product_quantity_F059\"]}"
+        ]
+      }
+    ],
+    "evidence_first": [
+      {
+        "case_id": "F002",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.607421,
+              "rank": 2.0,
+              "p_action": 0.607421,
+              "p_near": 0.146221
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.3,
+              "early_sales_avg": 0.0928571,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.642857,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.642857,
+              "product_window_14d": 0.493604
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 5.512,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_sales"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.607421
+            },
+            {
+              "field": "early_sales",
+              "label": "Sales from the 06:00\u201308:00 slots",
+              "value": 0.3
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_sales\"\n}"
+        ]
+      },
+      {
+        "case_id": "F006",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.541653,
+              "rank": 6.0,
+              "p_action": 0.541653,
+              "p_near": 0.0913943
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.1,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.285714,
+              "prior_oos": 1.0,
+              "eligible_history": 13.0,
+              "eligible_window_14d": 0.307692,
+              "product_window_14d": 0.408916
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.869,
+              "prior_promo": 1.0
+            }
+          }
+        ],
+        "latency_seconds": 4.339,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.541653
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F009",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.520221,
+              "rank": 9.0,
+              "p_action": 0.520221,
+              "p_near": 0.11017
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.3,
+              "early_sales_avg": 0.0857143,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.357143,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.357143,
+              "product_window_14d": 0.314545
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.706,
+              "prior_promo": 1.0
+            }
+          }
+        ],
+        "latency_seconds": 4.417,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.520221
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F012",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.684829,
+              "rank": 2.0,
+              "p_action": 0.684829,
+              "p_near": 0.0158735
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.0,
+              "early_sales_avg": 0.178571,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.642857,
+              "prior_oos": 1.0,
+              "eligible_history": 13.0,
+              "eligible_window_14d": 0.692308,
+              "product_window_14d": 0.736724
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.916,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.446,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "recent_window"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.684829
+            },
+            {
+              "field": "recent_window",
+              "label": "Recent actionable-window stockout rate",
+              "value": 0.642857
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"recent_window\"\n}"
+        ]
+      },
+      {
+        "case_id": "F016",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.627677,
+              "rank": 6.0,
+              "p_action": 0.627677,
+              "p_near": 0.0890034
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.0785714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.5,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.5,
+              "product_window_14d": 0.459203
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 5.03,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.627677
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F019",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.525249,
+              "rank": 9.0,
+              "p_action": 0.525249,
+              "p_near": 0.0389546
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.3,
+              "early_sales_avg": 0.45,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.5,
+              "prior_oos": 0.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.5,
+              "product_window_14d": 0.63999
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.387,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_sales"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.525249
+            },
+            {
+              "field": "early_sales",
+              "label": "Sales from the 06:00\u201308:00 slots",
+              "value": 0.3
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_sales\"\n}"
+        ]
+      },
+      {
+        "case_id": "F022",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.665232,
+              "rank": 2.0,
+              "p_action": 0.665232,
+              "p_near": 0.0339397
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.285714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.857143,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.857143,
+              "product_window_14d": 0.650124
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.676,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_sales"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.665232
+            },
+            {
+              "field": "early_sales",
+              "label": "Sales from the 06:00\u201308:00 slots",
+              "value": 0.2
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_sales\"\n}"
+        ]
+      },
+      {
+        "case_id": "F026",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.60439,
+              "rank": 6.0,
+              "p_action": 0.60439,
+              "p_near": 0.0692801
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.0785714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.428571,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.428571,
+              "product_window_14d": 0.467538
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.94,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.266,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_sales"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.60439
+            },
+            {
+              "field": "early_sales",
+              "label": "Sales from the 06:00\u201308:00 slots",
+              "value": 0.2
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_sales\"\n}"
+        ]
+      },
+      {
+        "case_id": "F029",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.514242,
+              "rank": 9.0,
+              "p_action": 0.514242,
+              "p_near": 0.0194367
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.1,
+              "early_sales_avg": 0.1,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.571429,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.571429,
+              "product_window_14d": 0.474942
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.865,
+              "prior_promo": 1.0
+            }
+          }
+        ],
+        "latency_seconds": 4.793,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.514242
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F032",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.607872,
+              "rank": 2.0,
+              "p_action": 0.607872,
+              "p_near": 0.0131731
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.1,
+              "early_sales_avg": 0.3,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.642857,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.642857,
+              "product_window_14d": 0.63999
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.25,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.607872
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F036",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.547584,
+              "rank": 6.0,
+              "p_action": 0.547584,
+              "p_near": 0.145629
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.6,
+              "early_sales_avg": 0.135714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.571429,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.571429,
+              "product_window_14d": 0.315832
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.756,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.547584
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F039",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.500847,
+              "rank": 9.0,
+              "p_action": 0.500847,
+              "p_near": 0.00889471
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.1,
+              "early_sales_avg": 0.185714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.714286,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.714286,
+              "product_window_14d": 0.493604
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.806,
+              "prior_promo": 1.0
+            }
+          }
+        ],
+        "latency_seconds": 4.263,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.500847
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F042",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.615557,
+              "rank": 2.0,
+              "p_action": 0.615557,
+              "p_near": 0.0232731
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.521429,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.857143,
+              "prior_oos": 0.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.857143,
+              "product_window_14d": 0.61676
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.708,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_sales"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.615557
+            },
+            {
+              "field": "early_sales",
+              "label": "Sales from the 06:00\u201308:00 slots",
+              "value": 0.2
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_sales\"\n}"
+        ]
+      },
+      {
+        "case_id": "F046",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.499188,
+              "rank": 6.0,
+              "p_action": 0.499188,
+              "p_near": 0.137038
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.0785714,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.428571,
+              "prior_oos": 1.0,
+              "eligible_history": 13.0,
+              "eligible_window_14d": 0.461538,
+              "product_window_14d": 0.388889
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.699,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.499188
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F049",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.450901,
+              "rank": 9.0,
+              "p_action": 0.450901,
+              "p_near": 0.00752907
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.0,
+              "early_sales_avg": 0.157143,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.714286,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.714286,
+              "product_window_14d": 0.493604
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 0.816,
+              "prior_promo": 1.0
+            }
+          }
+        ],
+        "latency_seconds": 4.548,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.450901
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F052",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.592689,
+              "rank": 2.0,
+              "p_action": 0.592689,
+              "p_near": 0.00926275
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.0,
+              "early_sales_avg": 0.171429,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.785714,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.785714,
+              "product_window_14d": 0.652015
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 5.126,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "prior_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.592689
+            },
+            {
+              "field": "prior_oos",
+              "label": "Last observed broad-window stockout flag",
+              "value": 1.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"prior_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F056",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.505908,
+              "rank": 6.0,
+              "p_action": 0.505908,
+              "p_near": 0.11557
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.2,
+              "early_sales_avg": 0.0714286,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.571429,
+              "prior_oos": 1.0,
+              "eligible_history": 14.0,
+              "eligible_window_14d": 0.571429,
+              "product_window_14d": 0.363764
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 4.455,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.505908
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      },
+      {
+        "case_id": "F059",
+        "trace": [
+          {
+            "tool": "queue",
+            "observed": {
+              "score": 0.489324,
+              "rank": 9.0,
+              "p_action": 0.489324,
+              "p_near": 0.103336
+            }
+          },
+          {
+            "tool": "morning",
+            "observed": {
+              "early_sales": 0.3,
+              "early_sales_avg": 0.107143,
+              "early_oos": 0.0
+            }
+          },
+          {
+            "tool": "history",
+            "observed": {
+              "recent_window": 0.357143,
+              "prior_oos": 1.0,
+              "eligible_history": 12.0,
+              "eligible_window_14d": 0.416667,
+              "product_window_14d": 0.359055
+            }
+          },
+          {
+            "tool": "promotion",
+            "observed": {
+              "prior_discount": 1.0,
+              "prior_promo": 0.0
+            }
+          }
+        ],
+        "latency_seconds": 5.033,
+        "status": "needs_human_review",
+        "proposal": {
+          "action": "check_replenishment",
+          "citations": [
+            "p_action",
+            "early_oos"
+          ],
+          "cited_evidence": [
+            {
+              "field": "p_action",
+              "label": "11:00\u201320:00 stockout probability",
+              "value": 0.489324
+            },
+            {
+              "field": "early_oos",
+              "label": "Recorded morning stockout slots",
+              "value": 0.0
+            }
+          ]
+        },
+        "model_calls": 1,
+        "model_responses": [
+          "{\n  \"action\": \"check_replenishment\",\n  \"risk_field\": \"p_action\",\n  \"context_field\": \"early_oos\"\n}"
+        ]
+      }
+    ]
+  }
+}
