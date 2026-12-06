@@ -26,13 +26,11 @@ lost sales or same-day promotion from these data. Do not change the queue,
 order goods or contact anyone. Return only one JSON object per turn."""
 
 EVIDENCE_FIRST_PROMPT = """You help a grocery reviewer pick the next check at 09:00.
-The case evidence is included below. Use no other facts. The risk estimates refer to
-different time windows. Treat yesterday's promotion and stockouts as prior observations.
-Propose checking current shelf availability, verifying the next planned replenishment,
-or monitoring. Return only this JSON object with a single action:
-{"action":"check_shelf|check_replenishment|monitor","citations":["field_name","field_name"]}.
-Cite at least two different field names from the supplied evidence. Choose the specific
-fields that support your action. Do not invent causes, inventory counts or lost sales."""
+Use only the provided evidence. Choose one action. Check shelf means verify current
+availability. Check replenishment means verify the next planned replenishment. Monitor
+means defer the check. Choose one forecast field and one observed context field that
+inform your choice. Use the individual field names. The output is a JSON object with
+action, risk_field and context_field."""
 
 MODEL_ERRORS = (URLError, TimeoutError, OSError, KeyError, ValueError)
 
@@ -108,9 +106,10 @@ def followup_card(case):
     return "\n".join(text)
 
 
-def ollama(model, messages):
+def ollama(model, messages, schema=None):
     body = json.dumps({"model":model,"messages":messages,"stream":False,
-                       "format":"json","options":{"temperature":0}}).encode()
+                       "format":schema if schema is not None else "json",
+                       "options":{"temperature":0}}).encode()
     request = Request("http://127.0.0.1:11434/api/chat", body,
                       {"Content-Type":"application/json"})
     with urlopen(request, timeout=90) as response:
@@ -183,19 +182,33 @@ def assess_evidence_first(call, case):
     start = time.monotonic()
     observed = {tool: values for tool in FIELDS if (values := evidence(case, tool))}
     trace = [{"tool": tool, "observed": values} for tool, values in observed.items()]
+    risk = sorted({"p_action", "p_near"} & observed.get("queue", {}).keys())
+    context = sorted(key for tool, values in observed.items() if tool != "queue" for key in values)
+    if not risk or not context:
+        return {"case_id": case["case_id"], "trace": trace, "status": "abstained",
+                "error": "insufficient_evidence", "latency_seconds": 0.0}
+    choices = {"action": sorted(ACTIONS), "risk_field": risk, "context_field": context}
+    schema = {"type": "object", "required": list(choices), "additionalProperties": False,
+              "properties": {key: {"type": "string", "enum": options}
+                             for key, options in choices.items()}}
     messages = [{"role": "system", "content": EVIDENCE_FIRST_PROMPT},
-                {"role": "user", "content": json.dumps(observed, allow_nan=False)}]
+                {"role": "user", "content": json.dumps({"evidence": observed, "choices": choices},
+                                                       allow_nan=False)}]
     error = None
     proposal = None
     try:
-        raw = call(messages)
+        raw = call(messages, schema)
     except MODEL_ERRORS:
         error = "model_unavailable"
     else:
         try:
             reply = json.loads(raw)
-            if isinstance(reply, dict):
-                proposal = validate_proposal(reply, observed, grounded=True)
+            if (isinstance(reply, dict) and reply.keys() == choices.keys()
+                and all(reply[key] in values for key, values in choices.items())):
+                proposal = validate_proposal(
+                    {"action": reply["action"], "citations": [reply["risk_field"], reply["context_field"]]},
+                    observed, grounded=True,
+                )
         except (ValueError, TypeError):
             pass
         if not proposal:
@@ -232,7 +245,7 @@ def main():
                   "evidence":{k:evidence(case,k) for k in FIELDS}}
     else:
         workflow = assess_evidence_first if a.mode == "evidence-first" else assess
-        result = workflow(lambda messages:ollama(a.model,messages),case)
+        result = workflow(lambda messages, schema=None: ollama(a.model, messages, schema), case)
     print(json.dumps(result,indent=2))
 
 

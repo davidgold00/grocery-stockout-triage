@@ -184,7 +184,7 @@ def model_drivers(cases, model, multiclass):
     ]
 
 
-def export_cases(out, selected, frame, p_action, p_near, name, model):
+def export_cases(out, selected, frame, p_action, p_near, name, model, *, alternate=False):
     # Take complete queues from six anonymized locations on the first replay day.
     first_day = selected[selected.day.eq(selected.day.min())]
     stores = sorted(first_day.store_id.unique())[:6]
@@ -193,7 +193,8 @@ def export_cases(out, selected, frame, p_action, p_near, name, model):
     if (positions < 0).any():
         raise ValueError("Review cases must be in the scored frame")
     cases["rank"] = cases.groupby("store_id").cumcount() + 1
-    cases["case_id"] = [f"F{i:03d}" for i in range(1, len(cases) + 1)]
+    prefix = "A" if alternate else "F"
+    cases["case_id"] = [f"{prefix}{i:03d}" for i in range(1, len(cases) + 1)]
     cases["policy"] = name
     cases["p_action"] = p_action[positions]
     cases["p_near"] = p_near[positions]
@@ -208,8 +209,10 @@ def export_cases(out, selected, frame, p_action, p_near, name, model):
         "eligible_history", "eligible_window_14d", "product_window_14d",
         "driver_1", "driver_1_raw_contribution", "driver_2", "driver_2_raw_contribution",
     ]
-    cases[evidence].to_csv(out / "predictions.csv", index=False, float_format="%.6g")
-    cases[["case_id", "y", "near"]].to_csv(out / "followup_outcomes.csv", index=False)
+    filename = "alternate_predictions.csv" if alternate else "predictions.csv"
+    outcomes = "alternate_outcomes.csv" if alternate else "followup_outcomes.csv"
+    cases[evidence].to_csv(out / filename, index=False, float_format="%.6g")
+    cases[["case_id", "y", "near"]].to_csv(out / outcomes, index=False)
 
 
 def run(train, eval_file, out, sample):
@@ -293,6 +296,9 @@ def run(train, eval_file, out, sample):
     is_binary = winner == "pooled_binary"
     export_cases(out, queues[winner], test, p_binary if is_binary else p_multi[:, 1],
                  p_multi[:, 2], winner, binary if is_binary else multi)
+    alternate = "multiclass" if winner == "multiclass_near_aware" else "multiclass_near_aware"
+    export_cases(out, queues[alternate], test, p_multi[:, 1], p_multi[:, 2],
+                 alternate, multi, alternate=True)
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

@@ -98,16 +98,21 @@ class FollowupChecks(unittest.TestCase):
                 "early_sales": .1, "first_stockout_hour": 14}
         captures = []
 
-        def reply(messages):
-            captures.append(json.loads(messages[-1]["content"]))
-            return '{"action":"check_shelf","citations":["p_action","early_sales"]}'
+        def reply(messages, schema):
+            captured = json.loads(messages[-1]["content"])
+            self.assertEqual(schema["properties"]["risk_field"]["enum"], ["p_action"])
+            self.assertEqual(schema["properties"]["context_field"]["enum"], ["early_sales"])
+            captures.append(captured["evidence"])
+            return '{"action":"check_shelf","risk_field":"p_action","context_field":"early_sales"}'
 
         result = assess_evidence_first(reply, case)
         self.assertEqual(result["status"], "needs_human_review")
         self.assertEqual(captures, [{"queue": {"rank": 1, "p_action": .65},
                                     "morning": {"early_sales": .1}}])
         self.assertEqual(
-            assess_evidence_first(lambda _: '{"action":"monitor","citations":["y","rank"]}', case)
+            assess_evidence_first(
+                lambda *_: '{"action":"monitor","risk_field":"y","context_field":"rank"}', case,
+            )
             ["status"], "abstained",
         )
 

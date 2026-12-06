@@ -51,8 +51,12 @@ jobs:
           published_audit = Path("results/decision_audit.json")
           if published_audit.exists():
               assert audit == json.loads(published_audit.read_text())
+          published_alternate = Path("results/alternate_predictions.csv")
+          if published_alternate.exists():
+              assert published_alternate.read_bytes() == Path(".tmp/replay/alternate_predictions.csv").read_bytes()
           PY
           python review.py F001 --cases .tmp/replay/predictions.csv --mode card
+          python review.py A001 --cases .tmp/replay/alternate_predictions.csv --mode card
       - name: Reproduce the original replay
         run: |
           python backtest.py --out .tmp/original
@@ -87,6 +91,7 @@ jobs:
               print(f"| {name} | {row['checks']:,} | {row['hits']:,} | {row['hits_per_100']:.2f} | {row['near_per_100']:.2f} | {row['utility_per_100']:.2f} |")
           PY
           cat .tmp/replay/predictions.csv
+          cat .tmp/replay/alternate_predictions.csv
       - uses: actions/upload-artifact@v4
         with:
           name: verified-stockout-replay
@@ -94,4 +99,5 @@ jobs:
             .tmp/replay/followup_metrics.json
             .tmp/replay/decision_audit.json
             .tmp/replay/predictions.csv
+            .tmp/replay/alternate_predictions.csv
           if-no-files-found: error

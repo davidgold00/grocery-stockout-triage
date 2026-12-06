@@ -13,8 +13,11 @@ from review import FIELDS, assess, assess_evidence_first, evidence, ollama
 WORKFLOWS = {"tool_requests": assess, "evidence_first": assess_evidence_first}
 
 
-def llama_cpp(port, messages):
-    payload = {"messages": messages, "response_format": {"type": "json_object"},
+def llama_cpp(port, messages, schema=None):
+    response_format = {"type": "json_object"}
+    if schema is not None:
+        response_format["schema"] = schema
+    payload = {"messages": messages, "response_format": response_format,
                "temperature": 0, "seed": 2026, "max_tokens": 128, "stream": False}
     request = Request(f"http://127.0.0.1:{port}/v1/chat/completions",
                       data=json.dumps(payload).encode(),
@@ -32,18 +35,21 @@ def paired_audit(call, fixture, ranks):
         order = tuple(WORKFLOWS) if i % 2 == 0 else tuple(reversed(WORKFLOWS))
         for name in order:
             calls = 0
+            responses = []
 
-            def counted(messages):
+            def counted(messages, schema=None):
                 nonlocal calls
                 calls += 1
-                return call(messages)
+                response = call(messages, schema)
+                responses.append(response)
+                return response
 
             result = WORKFLOWS[name](counted, case)
             if proposal := result.get("proposal"):
                 source = {key: value for block in FIELDS for key, value in evidence(case, block).items()}
                 if any(source[item["field"]] != item["value"] for item in proposal["cited_evidence"]):
                     raise ValueError(f"Mismatched rendered evidence for {case['case_id']}")
-            trials[name].append(result | {"model_calls": calls})
+            trials[name].append(result | {"model_calls": calls, "model_responses": responses})
     summary = {}
     for name, records in trials.items():
         proposals = [r["proposal"] for r in records if "proposal" in r]
@@ -78,7 +84,7 @@ def paired_audit(call, fixture, ranks):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", type=Path, default=Path("results/predictions.csv"))
-    parser.add_argument("--ranks", type=int, nargs="+", default=[1, 5, 10])
+    parser.add_argument("--ranks", type=int, nargs="+", default=[2, 6, 9])
     parser.add_argument("--engine", choices=["ollama", "llama.cpp"], default="ollama")
     parser.add_argument("--model", default="qwen2.5:3b")
     parser.add_argument("--model-file", type=Path)
@@ -91,10 +97,10 @@ def main():
     if not all(row.get("policy") for row in fixture):
         parser.error("Use the outcome-blind follow-up forecast export")
 
-    def call(messages):
+    def call(messages, schema=None):
         if args.engine == "ollama":
-            return ollama(args.model, messages)
-        return llama_cpp(args.port, messages)
+            return ollama(args.model, messages, schema)
+        return llama_cpp(args.port, messages, schema)
 
     # Warm the model once. Reachability errors are visible before timing the cases.
     call([{"role": "user", "content": 'Reply with {"ready":true}.'}])
