@@ -12,7 +12,7 @@ At 09:00, choose up to ten products per location for an availability check. Elig
 | Calibration | June 10–25 | Fit one temperature per LightGBM classifier |
 | Publisher follow-up | After June 25 | Replay the frozen policies and conditional gate |
 
-Both publisher files are checked by SHA-256 and checked for adjacent ranges, duplicate location–product–date rows and complete hourly arrays. Fit and calibration never read labels from the final block. Earlier holdout dates become lagged observations when predicting later holdout dates, as they would in a daily operation. The binary classifier's temperature scaling preserves its ranking. Multiclass temperature scaling preserves the sum of the three outcome probabilities and changes individual risk estimates. Policy definitions and the calibration procedure are fixed before the final replay.
+Both publisher files are checked by SHA-256 and checked for adjacent ranges, duplicate location–product–date rows and complete hourly arrays. Rows are sorted by location, product and date before splitting so the estimators see the same order on each run, including when they subsample training rows to construct feature bins. Fit and calibration never read labels from the final block. Earlier holdout dates become lagged observations when predicting later holdout dates, as they would in a daily operation. The binary classifier's temperature scaling preserves its ranking. Multiclass temperature scaling preserves the sum of the three outcome probabilities and changes individual risk estimates. Policy definitions and the calibration procedure are fixed before the final replay.
 
 ## What the models know
 
@@ -30,6 +30,8 @@ All policies take the same top-`k` checks within each location-day. With additiv
 Select by `hits − 0.25 × early checks` per 100 checks on May 27–June 9. Report checks, hits, early checks, event coverage, each date's lift, paired store-bootstrap intervals and probability reliability on the publisher holdout. The store intervals are conditional on this one week and do not account for shocks shared by locations. They do not establish performance across seasons or retailers.
 
 Recommend a shadow pilot for the challenger only if it adds at least five hits per 100 checks versus the selected transparent rule, and the lower bounds on adjusted utility lift are positive versus both that rule and the refit incumbent. Otherwise retain the incumbent and gather more data. A shadow pilot logs the forecasts, review time, confirmed availability, feasible action and subsequent outcomes while preserving the existing replenishment process. Measuring prevented stockouts and waste requires intervention data and randomized assignment, ideally by non-overlapping store-day or store-week clusters to limit spillover.
+
+The original replay remains archived separately. Its older feature query left row order unspecified. CI requires the original rules to reproduce their counts exactly and the original model's actionable and early rates to reproduce within 0.20 percentage points. The ordered follow-up must reproduce the published counts and policy decisions exactly under the pinned workflow.
 
 ## Case review
 
