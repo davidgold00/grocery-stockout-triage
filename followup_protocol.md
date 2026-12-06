@@ -37,6 +37,8 @@ The original replay remains archived separately. Its older feature query left ro
 
 The follow-up also audits the fixed ten-check queues. A case swap is a location, date and SKU that appears in exactly one of the selected and incumbent queues. Compare the records entering and leaving the queue. Their net hits and early cases reconcile with the aggregate difference at the same workload.
 
+The budget analysis takes the first 1 through 20 cases from each frozen ranking on each location-day. It counts the checks actually available at each cap, the cumulative hits and early stockouts, and the contribution of the last slot. The report also records the smallest uniform cap where the selected queue matches the refit model's total hits at its ten-check cap. This is a descriptive comparison on the same holdout. Check counts measure workload volume. Measuring labor minutes would require recording check duration in a pilot.
+
 For the response-time scenarios, the first flagged slot between 09:00 and 20:00 is an evaluation label. Count hits starting in the 11:00, 12:00, 13:00 and 15:00 slots while holding all queues fixed. Flags before each scenario's start count as too early. This evaluates whether the published ranking still finds usable cases if the operation has a longer response time.
 
 Group location-days by the previous 14 calendar days' local hit rate among products observed in stock at 08:00. Set the thirds using one vote per location-day on June 10–25. Audit subgroup results on the holdout with those cut points. These groups and the across-location counts describe variation during the replay and inform where to monitor the pilot.

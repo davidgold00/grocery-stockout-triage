@@ -1,6 +1,6 @@
 # Holdout decision analysis
 
-Shadow-pilot the selected LightGBM queue at up to ten checks per location per day. Record which products staff would check, confirmed availability, feasible next actions and elapsed review time under the existing replenishment policy. The replay measures how many more cases the model finds with lead time. An intervention study can measure changes in availability and waste.
+Shadow-pilot the selected LightGBM queue at the same ten-check budget per location per day. Record which products staff would check, confirmed availability, feasible next actions and elapsed review time under the existing replenishment policy. The replay measures how many more cases the model finds with lead time. An intervention study can measure changes in availability and waste. [Labor-budget analysis](labor_budget.md)
 
 ## Workload and operating trade-offs
 
