@@ -43,6 +43,7 @@ jobs:
           for name, row in r["publisher_eval"].items():
               print(f"| {name} | {row['checks']:,} | {row['hits']:,} | {row['hits_per_100']:.2f} | {row['near_per_100']:.2f} | {row['utility_per_100']:.2f} |")
           PY
+          head -n 11 .tmp/replay/predictions.csv
       - uses: actions/upload-artifact@v4
         with:
           name: verified-stockout-replay

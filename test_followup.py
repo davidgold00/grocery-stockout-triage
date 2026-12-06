@@ -19,9 +19,9 @@ class FollowupChecks(unittest.TestCase):
                 create table panel as
                 select store_id, 9 as product_id, 2 as first_category_id,
                        date '2024-06-17' + cast(offset_days as integer) as dt,
-                       list_transform(range(24), h -> case when h = 8 then 2.0
+                       list_transform(range(24), lambda h: case when h = 8 then 2.0
                            when h = 9 then 100.0 else 0.0 end) as hours_sale,
-                       list_transform(range(24), h -> cast(
+                       list_transform(range(24), lambda h: cast(
                            (offset_days < 7 and h = 11) or
                            (offset_days = 8 and store_id = 1 and h in (9, 11)) or
                            (offset_days = 8 and store_id = 2 and h = 20) or
@@ -34,7 +34,7 @@ class FollowupChecks(unittest.TestCase):
             """)
             db.table("panel").write_parquet(str(path))
             frame = db.execute(SQL, [[str(path)], 1, 1]).df().sort_values(["day", "store_id"])
-            db.execute("""update panel set hours_stock_status = list_transform(range(24), h -> 0),
+            db.execute("""update panel set hours_stock_status = list_transform(range(24), lambda h: 0),
                        sale_amount = 999.0 where dt = date '2024-06-25'""")
             changed_path = Path(directory) / "changed.parquet"
             db.table("panel").write_parquet(str(changed_path))
