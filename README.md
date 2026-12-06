@@ -18,6 +18,8 @@ The gain over the refit original was **+1.21 hits per 100 checks** (95% paired s
 
 The stricter queue avoided 389 early checks and found 73 fewer later stockouts than the risk-only multiclass queue. It would have higher measured utility if an early check costs more than **0.19 of one actionable-window hit**. At the project's 0.25 penalty, risk-only led on the earlier selection dates and the stricter queue led by 0.04 hit equivalents per 100 on the holdout. Keep the prespecified risk-only policy for the pilot and log both queues to measure which better fits staff workload. At five checks per day, the selected queue found 53.68 hits per 100 checks and covered 16.5% of eligible events. At twenty, it found 42.58 per 100 and covered 50.5%. [Decision analysis](results/followup.md)
 
+**Match the queue to the time staff need to act.** At every tested cutoff of three hours or more, the stricter queue delivered both more usable hits and fewer early cases than the risk-only queue. At four hours it found **121 more usable hits** and avoided **583 early cases** at the same workload. Treat the stricter queue as the shadow-pilot candidate for slower shifts, and record actual time to a feasible action. [Lead-time and location audit](results/followup.md#where-the-queue-helps)
+
 ## Why lead time changes the decision
 
 A product can look urgent because it is likely to run out before a manager has time to act. The replay distinguishes an early stockout in the 09:00–10:00 slots from an actionable-window hit in the 11:00–20:00 slots. The same number of checks goes to every policy on each location-day. The lead-time-aware policy can prioritize cases by the expected value of one review slot, with an explicit penalty for early events.
@@ -53,6 +55,6 @@ python -m unittest -v
 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python followup.py --out .tmp/replay
 ```
 
-The output includes the case fixture, a local outcome key and machine-readable evaluation. The [holdout protocol](followup_protocol.md) specifies feature availability, model selection, operating scenarios and the pilot decision rule. The original June 10–25 replay remains reproducible with `python backtest.py --out .tmp/original`. Its model found 54.34 later stockouts per 100 checks versus 48.02 for the same-window rule. June 10–25 was used for calibration in the follow-up. [Original results](results/metrics.json) · [Original protocol](protocol.md)
+The output includes the case fixture, a local outcome key, machine-readable evaluation and a [fixed-queue audit](results/decision_audit.json). The [holdout protocol](followup_protocol.md) specifies feature availability, model selection, operating scenarios and the pilot decision rule. The original June 10–25 replay remains reproducible with `python backtest.py --out .tmp/original`. Its model found 54.34 later stockouts per 100 checks versus 48.02 for the same-window rule. June 10–25 was used for calibration in the follow-up. [Original results](results/metrics.json) · [Original protocol](protocol.md)
 
 **Data credit** Dingdong-Inc, FreshRetailNet-50K v1.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Wang et al. (2025)](https://arxiv.org/abs/2505.16319). The project derives prediction features, outcome windows and case examples from the public records.

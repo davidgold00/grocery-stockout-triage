@@ -22,6 +22,29 @@ The ten-check queue finds 30.0% of eligible events. Moving from ten to fifteen c
 
 The stricter queue avoided 389 early checks and found 73 fewer later stockouts than the risk-only multiclass queue. It would have higher measured utility if an early check costs more than **0.19 of one actionable-window hit**. Both queues are held fixed when the valuation changes. At the 0.25 penalty, the risk-only queue led the stricter queue 49.71 to 49.65 on selection, while the stricter queue led 47.61 to 47.57 on the holdout. Keep the prespecified policy as the pilot default and record both queues during the pilot. A retailer can measure how early cases disrupt reviews and use that evidence to choose a penalty for a later test.
 
+## Where the queue helps
+
+The risk-only and refit incumbent queues shared **51,629 of 62,513 checks**. The risk-only model replaced 10,884 incumbent cases. The added cases produced 5,151 actionable-window hits, compared with 4,394 for the dropped cases, and 191 fewer early stockouts. The model's improvement came from finding better cases for about one in six review slots.
+
+More hits appeared at 466 locations, equal hits at 199, and fewer hits at 233. At 24 locations the decline was at least five hits per 100 checks. The gains were positive across the three groups of location-days defined using their recent local stockout rate. The schedule and cohort differences are exploratory and can inform monitoring during the pilot.
+
+| Prior 14-day local stockout rate | Checks per policy | Extra hits per 100 vs. incumbent |
+| --- | ---: | ---: |
+| Below 29.4% | 14,969 | +0.91 |
+| About 29.4% to 32.9% | 14,111 | +1.35 |
+| At or above 32.9% | 33,433 | +1.29 |
+
+If staff need longer to act, assess the same queue with a later first usable slot. The counts below use the first recorded flag and count any earlier flags as too early for the specified response time.
+
+| Time needed after 09:00 | First usable slot | Risk-only hits | Stricter queue hits | Early cases avoided by stricter queue |
+| --- | --- | ---: | ---: | ---: |
+| 2 hours | 11:00 | 30,653 | 30,580 | 389 |
+| 3 hours | 12:00 | 27,868 | 27,919 | 513 |
+| 4 hours | 13:00 | 25,296 | 25,417 | 583 |
+| 6 hours | 15:00 | 21,021 | 21,217 | 658 |
+
+For shifts that typically need at least three hours, lead with the stricter queue in the shadow pilot. At four hours, it also found 720 more usable hits and 616 fewer early cases than the refit incumbent. Record elapsed time to the next feasible action so the operation can test whether the longer response assumption holds. [Underlying counts](decision_audit.json)
+
 ## Stability and probability checks
 
 | Holdout date | Extra hits per 100 vs. incumbent | Extra hits per 100 vs. historical rule |

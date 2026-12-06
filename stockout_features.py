@@ -24,6 +24,7 @@ with source as (
            list_sum(hours_stock_status[10:23]) > 0 as broad_oos,
            list_sum(hours_stock_status[10:11]) = 0
              and list_sum(hours_stock_status[12:21]) > 0 as y,
+           list_position(hours_stock_status[10:21], 1) + 8 as first_stockout_hour,
            sale_amount, discount, activity_flag, precpt
     from read_parquet(?, union_by_name = true)
     where (store_id % ?) < ?
@@ -92,7 +93,8 @@ select cast(l.store_id as smallint) as store_id, cast(l.product_id as smallint) 
        cast(eligible_near_14d as float) as eligible_near_14d,
        cast(same_weekday_window as float) as same_weekday_window,
        cast(ph.product_window_14d as float) as product_window_14d,
-       cast(sh.store_window_14d as float) as store_window_14d, y, near
+       cast(sh.store_window_14d as float) as store_window_14d, y, near,
+       cast(first_stockout_hour as tinyint) as first_stockout_hour
 from lagged l
 join product_history ph on l.product_id = ph.product_id and l.obs_date = ph.obs_date
 join store_history sh on l.store_id = sh.store_id and l.obs_date = sh.obs_date
@@ -144,4 +146,8 @@ def load_followup(train_path, eval_path, sample=False):
         frame = db.execute(SQL, [paths, 10 if sample else 1, 3 if sample else 1]).df()
     if frame[["y", "near"]].isna().any().any() or (frame.y & frame.near).any():
         raise ValueError("The action-window and early-stockout labels must be distinct")
+    hour = frame.first_stockout_hour
+    if (hour.between(11, 20).fillna(False).ne(frame.y).any()
+        or hour.between(9, 10).fillna(False).ne(frame.near).any()):
+        raise ValueError("First stockout timing disagrees with the replay labels")
     return frame, digests, (eval_start, eval_end)

@@ -9,6 +9,7 @@ from scipy.special import expit, softmax
 from sklearn.ensemble import HistGradientBoostingClassifier
 
 from backtest import FEATURES, metrics, queue
+from decision_audit import build_decision_audit, same_exposure
 from stockout_features import NEW_FEATURES, load_followup
 
 CAPACITY = 10
@@ -94,12 +95,6 @@ def summarize(selected, frame):
 
 def take_queues(frame, scores, capacity=CAPACITY):
     return {name: queue(frame, score, capacity) for name, score in scores.items()}
-
-
-def same_exposure(a, b):
-    counts = [q.groupby(["day", "store_id"]).size() for q in (a, b)]
-    if not counts[0].equals(counts[1]):
-        raise ValueError("Policy comparison must use identical checks per location-day")
 
 
 def compare_queues(a, b):
@@ -291,6 +286,10 @@ def run(train, eval_file, out, sample):
     }
     out.mkdir(parents=True, exist_ok=True)
     (out / "followup_metrics.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    audit = build_decision_audit(
+        queues, winner, rule, calibration, report["periods"]["publisher_eval"], CAPACITY, sample,
+    )
+    (out / "decision_audit.json").write_text(json.dumps(audit, indent=2, allow_nan=False) + "\n")
     is_binary = winner == "pooled_binary"
     export_cases(out, queues[winner], test, p_binary if is_binary else p_multi[:, 1],
                  p_multi[:, 2], winner, binary if is_binary else multi)

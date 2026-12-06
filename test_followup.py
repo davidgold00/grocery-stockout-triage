@@ -8,8 +8,9 @@ import numpy as np
 import pandas as pd
 
 from backtest import queue
+from decision_audit import swap_audit, timing_counts
 from followup import compare_queues, fit_temperature, recommend
-from review import assess
+from review import assess, assess_evidence_first
 from stockout_features import NEW_FEATURES, SQL
 
 
@@ -44,6 +45,7 @@ class FollowupChecks(unittest.TestCase):
         today = frame[frame.day.eq("2024-06-25")]
         self.assertEqual(today.y.tolist(), [False, True])
         self.assertEqual(today.near.tolist(), [True, False])
+        self.assertEqual(today.first_stockout_hour.tolist(), [9, 20])
         self.assertEqual(today.early_sales.tolist(), [2, 2])
         self.assertEqual(today.day_sales_avg.tolist(), [3, 3])
         self.assertEqual(today.product_window_14d.tolist(), [.875, .875])
@@ -52,6 +54,7 @@ class FollowupChecks(unittest.TestCase):
             changed[changed.day.eq("2024-06-25")][NEW_FEATURES].reset_index(drop=True),
         )
         self.assertFalse(frame[frame.day.eq("2024-06-26")].y.any())
+        self.assertTrue(frame[frame.day.eq("2024-06-26")].first_stockout_hour.isna().all())
         self.assertFalse(frame.day.eq("2024-06-27").any())
 
     def test_comparison_checks_location_days(self):
@@ -89,6 +92,37 @@ class FollowupChecks(unittest.TestCase):
             [item["value"] for item in result["proposal"]["cited_evidence"]], [.62, .2]
         )
         self.assertNotIn("reason", result["proposal"])
+
+    def test_evidence_first_uses_one_call_and_displays_fixture_values(self):
+        case = {"case_id": "F002", "policy": "multiclass", "rank": 1, "p_action": .65,
+                "early_sales": .1, "first_stockout_hour": 14}
+        captures = []
+
+        def reply(messages):
+            captures.append(json.loads(messages[-1]["content"]))
+            return '{"action":"check_shelf","citations":["p_action","early_sales"]}'
+
+        result = assess_evidence_first(reply, case)
+        self.assertEqual(result["status"], "needs_human_review")
+        self.assertEqual(captures, [{"queue": {"rank": 1, "p_action": .65},
+                                    "morning": {"early_sales": .1}}])
+        self.assertEqual(
+            assess_evidence_first(lambda _: '{"action":"monitor","citations":["y","rank"]}', case)
+            ["status"], "abstained",
+        )
+
+    def test_swap_audit_uses_identity_and_timing_with_null_hours(self):
+        frame = pd.DataFrame({
+            "store_id": [1] * 4, "day": pd.to_datetime(["2024-06-26"] * 4),
+            "product_id": [1, 2, 3, 4], "y": [True, False, True, False],
+            "near": [False, True, False, False],
+            "first_stockout_hour": pd.array([11, 10, 15, None], dtype="Int8"),
+        })
+        audit = swap_audit(frame.iloc[[0, 2, 3]], frame.iloc[[0, 1, 3]])
+        self.assertEqual(audit["shared"], {"checks": 2, "hits": 1, "early": 0})
+        self.assertEqual(audit["added"], {"checks": 1, "hits": 1, "early": 0})
+        self.assertEqual((audit["extra_hits"], audit["extra_early"]), (1, -1))
+        self.assertEqual(timing_counts(frame, 13), {"checks": 4, "hits": 1, "early": 2})
 
     def test_temperature_moves_overconfident_predictions_toward_uniformity(self):
         raw = np.tile([4.0, 0.0, 0.0], (6, 1))

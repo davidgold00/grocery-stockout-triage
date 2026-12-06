@@ -33,6 +33,14 @@ Recommend a shadow pilot for the challenger only if it adds at least five hits p
 
 The original replay remains archived separately. Its older feature query left row order unspecified. CI requires the original rules to reproduce their counts exactly and the original model's actionable and early rates to reproduce within 0.20 percentage points. The ordered follow-up must reproduce the published counts and policy decisions exactly under the pinned workflow.
 
+## Decision diagnostics
+
+The follow-up also audits the fixed ten-check queues. A case swap is a location, date and SKU that appears in exactly one of the selected and incumbent queues. Compare the records entering and leaving the queue. Their net hits and early cases reconcile with the aggregate difference at the same workload.
+
+For the response-time scenarios, the first flagged slot between 09:00 and 20:00 is an evaluation label. Count hits starting in the 11:00, 12:00, 13:00 and 15:00 slots while holding all queues fixed. Flags before each scenario's start count as too early. This evaluates whether the published ranking still finds usable cases if the operation has a longer response time.
+
+Group location-days by the previous 14 calendar days' local hit rate among products observed in stock at 08:00. Set the thirds using one vote per location-day on June 10–25. Audit subgroup results on the holdout with those cut points. These groups and the across-location counts describe variation during the replay and inform where to monitor the pilot.
+
 ## Case review
 
 The export contains predecision evidence for six anonymized locations on the first holdout day. The rank and action-window probability come from the selected policy. The early probability comes from the multiclass model. The two local drivers are exact LightGBM contribution values for the raw action score and can be positive or negative. They can explain why the model scored a particular case and cannot establish why a product ran out. A unit of contribution is neither a probability point nor a unit of demand. The separately written grading file is excluded from version control and published workflow artifacts.

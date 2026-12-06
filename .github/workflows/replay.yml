@@ -46,6 +46,11 @@ jobs:
                           assert row[field] == expected["publisher_eval"][policy][field], (policy, field)
                   for field in ("selected_challenger", "selected_rule", "decision"):
                       assert actual[field] == expected[field], field
+          audit = json.loads(Path(".tmp/replay/decision_audit.json").read_text())
+          assert audit["selected_vs_incumbent_swaps"]["extra_hits"] == actual["challenger_vs_incumbent"]["extra_hits"]
+          published_audit = Path("results/decision_audit.json")
+          if published_audit.exists():
+              assert audit == json.loads(published_audit.read_text())
           PY
           python review.py F001 --cases .tmp/replay/predictions.csv --mode card
       - name: Reproduce the original replay
@@ -87,5 +92,6 @@ jobs:
           name: verified-stockout-replay
           path: |
             .tmp/replay/followup_metrics.json
+            .tmp/replay/decision_audit.json
             .tmp/replay/predictions.csv
           if-no-files-found: error

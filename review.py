@@ -25,6 +25,16 @@ Only cite facts retrieved. Do not assert an underlying cause, inventory counts,
 lost sales or same-day promotion from these data. Do not change the queue,
 order goods or contact anyone. Return only one JSON object per turn."""
 
+EVIDENCE_FIRST_PROMPT = """You help a grocery reviewer pick the next check at 09:00.
+The case evidence is included below. Use no other facts. The risk estimates refer to
+different time windows. Treat yesterday's promotion and stockouts as prior observations.
+Propose checking current shelf availability, verifying the next planned replenishment,
+or monitoring. Return only this JSON object with a single action:
+{"action":"check_shelf|check_replenishment|monitor","citations":["field_name","field_name"]}.
+Cite at least two different field names from the supplied evidence. Choose the specific
+fields that support your action. Do not invent causes, inventory counts or lost sales."""
+
+MODEL_ERRORS = (URLError, TimeoutError, OSError, KeyError, ValueError)
 
 FIELD_NAMES = {
     "category": "Product category",
@@ -107,6 +117,25 @@ def ollama(model, messages):
         return json.loads(response.read())["message"]["content"]
 
 
+def validate_proposal(reply, observed, grounded):
+    citations = reply.get("citations")
+    retrieved = {key: value for block in observed.values() for key, value in block.items()}
+    reason = reply.get("reason")
+    valid_reason = (set(reply) == {"action", "citations"} if grounded
+                    else isinstance(reason, str) and 0 < len(reason) <= 300)
+    if (len(observed) < 2 or not isinstance(reply.get("action"), str)
+        or reply["action"] not in ACTIONS or not valid_reason
+        or not isinstance(citations, list) or not all(isinstance(c, str) for c in citations)
+        or len(set(citations)) < 2 or not set(citations) <= retrieved.keys()):
+        return None
+    if not grounded:
+        return reply
+    return {**reply, "cited_evidence": [
+        {"field": field, "label": FIELD_NAMES.get(field, field), "value": retrieved[field]}
+        for field in dict.fromkeys(citations)
+    ]}
+
+
 def assess(call, case):
     start = time.monotonic()
     observed = {}
@@ -120,7 +149,7 @@ def assess(call, case):
     for _ in range(6):
         try:
             raw = call(messages)
-        except (URLError, TimeoutError, OSError, KeyError, ValueError):
+        except MODEL_ERRORS:
             return {"case_id": case["case_id"], "status": "abstained", "trace": trace,
                     "error": "model_unavailable", "latency_seconds": round(time.monotonic()-start, 3)}
         messages.append({"role":"assistant","content":raw})
@@ -136,24 +165,10 @@ def assess(call, case):
                     trace.append({"tool":tool,"observed":values})
                     messages.append({"role":"user","content":json.dumps(values)})
                     continue
-            citations = reply.get("citations")
-            valid_fields = {f for report in observed.values() for f in report}
-            reason = reply.get("reason")
-            valid_reason = (set(reply) == {"action", "citations"} if grounded
-                            else isinstance(reason, str) and 0 < len(reason) <= 300)
-            if (len(observed)>=2 and type(reply.get("action")) is str
-                and reply["action"] in ACTIONS
-                and valid_reason
-                and type(citations) is list and all(type(c) is str for c in citations)
-                and len(set(citations))>=2 and set(citations)<=valid_fields):
-                if grounded:
-                    retrieved = {k: v for report in observed.values() for k, v in report.items()}
-                    reply = {**reply, "cited_evidence": [
-                        {"field": field, "label": FIELD_NAMES.get(field, field),
-                         "value": retrieved[field]} for field in dict.fromkeys(citations)
-                    ]}
+            proposal = validate_proposal(reply, observed, grounded)
+            if proposal:
                 return {"case_id":case["case_id"],"status":"needs_human_review",
-                        "proposal":reply,"trace":trace,
+                        "proposal":proposal,"trace":trace,
                         "latency_seconds":round(time.monotonic()-start,3)}
         except (ValueError,TypeError):
             pass
@@ -163,10 +178,39 @@ def assess(call, case):
             "latency_seconds":round(time.monotonic()-start,3)}
 
 
+def assess_evidence_first(call, case):
+    """Offer the permitted evidence in one request and abstain on invalid output."""
+    start = time.monotonic()
+    observed = {tool: values for tool in FIELDS if (values := evidence(case, tool))}
+    trace = [{"tool": tool, "observed": values} for tool, values in observed.items()]
+    messages = [{"role": "system", "content": EVIDENCE_FIRST_PROMPT},
+                {"role": "user", "content": json.dumps(observed, allow_nan=False)}]
+    error = None
+    proposal = None
+    try:
+        raw = call(messages)
+    except MODEL_ERRORS:
+        error = "model_unavailable"
+    else:
+        try:
+            reply = json.loads(raw)
+            if isinstance(reply, dict):
+                proposal = validate_proposal(reply, observed, grounded=True)
+        except (ValueError, TypeError):
+            pass
+        if not proposal:
+            error = "invalid_proposal"
+    result = {"case_id": case["case_id"], "trace": trace,
+              "latency_seconds": round(time.monotonic() - start, 3)}
+    if proposal:
+        return result | {"status": "needs_human_review", "proposal": proposal}
+    return result | {"status": "abstained", "error": error}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("case_id", nargs="?")
-    p.add_argument("--mode", choices=["baseline","card","agent"], default="baseline")
+    p.add_argument("--mode", choices=["baseline","card","agent","evidence-first"], default="baseline")
     p.add_argument("--model", default="qwen2.5:3b")
     p.add_argument("--cases", type=Path, default=Path("results/review_cases.csv"))
     a = p.parse_args()
@@ -178,16 +222,17 @@ def main():
     case = next((r for r in rows if r["case_id"]==a.case_id),None)
     if case is None:
         p.error("Unknown case ID; run without one to list cases")
+    if a.mode in {"card", "evidence-first"} and not case.get("policy"):
+        p.error("Use the follow-up predictions.csv file with this review mode")
     if a.mode == "card":
-        if not case.get("policy"):
-            p.error("Cards require a follow-up predictions.csv file")
         print(followup_card(case))
         return
     if a.mode=="baseline":
         result = {"case_id":a.case_id,"status":"manual_review",
                   "evidence":{k:evidence(case,k) for k in FIELDS}}
     else:
-        result = assess(lambda messages:ollama(a.model,messages),case)
+        workflow = assess_evidence_first if a.mode == "evidence-first" else assess
+        result = workflow(lambda messages:ollama(a.model,messages),case)
     print(json.dumps(result,indent=2))
 
 

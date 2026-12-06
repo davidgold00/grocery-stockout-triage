@@ -1,0 +1,171 @@
+{
+  "sample": false,
+  "period": [
+    "2024-06-26",
+    "2024-07-02"
+  ],
+  "capacity": 10,
+  "selected_policy": "multiclass",
+  "historical_rule": "pooled_history",
+  "selected_vs_incumbent_swaps": {
+    "shared": {
+      "checks": 51629,
+      "hits": 25502,
+      "early": 3010
+    },
+    "added": {
+      "checks": 10884,
+      "hits": 5151,
+      "early": 655
+    },
+    "removed": {
+      "checks": 10884,
+      "hits": 4394,
+      "early": 846
+    },
+    "extra_hits": 757,
+    "extra_early": -191
+  },
+  "location_dispersion": {
+    "more_hits": 466,
+    "same_hits": 199,
+    "fewer_hits": 233,
+    "gain_at_least_5_per_100": 106,
+    "loss_at_least_5_per_100": 24
+  },
+  "prior_location_pressure": {
+    "calibration_location_days": 14363,
+    "cut_points": [
+      0.2937357823053996,
+      0.32898425062497455
+    ],
+    "cohorts": {
+      "lower": {
+        "challenger": {
+          "checks": 14969,
+          "hits": 6295,
+          "early": 904
+        },
+        "incumbent": {
+          "checks": 14969,
+          "hits": 6159,
+          "early": 967
+        }
+      },
+      "middle": {
+        "challenger": {
+          "checks": 14111,
+          "hits": 7051,
+          "early": 993
+        },
+        "incumbent": {
+          "checks": 14111,
+          "hits": 6861,
+          "early": 1036
+        }
+      },
+      "higher": {
+        "challenger": {
+          "checks": 33433,
+          "hits": 17307,
+          "early": 1768
+        },
+        "incumbent": {
+          "checks": 33433,
+          "hits": 16876,
+          "early": 1853
+        }
+      }
+    }
+  },
+  "fixed_queue_timing": {
+    "11": {
+      "multiclass": {
+        "checks": 62513,
+        "hits": 30653,
+        "early": 3665
+      },
+      "multiclass_near_aware": {
+        "checks": 62513,
+        "hits": 30580,
+        "early": 3276
+      },
+      "incumbent": {
+        "checks": 62513,
+        "hits": 29896,
+        "early": 3856
+      },
+      "pooled_history": {
+        "checks": 62513,
+        "hits": 26872,
+        "early": 2982
+      }
+    },
+    "12": {
+      "multiclass": {
+        "checks": 62513,
+        "hits": 27868,
+        "early": 6450
+      },
+      "multiclass_near_aware": {
+        "checks": 62513,
+        "hits": 27919,
+        "early": 5937
+      },
+      "incumbent": {
+        "checks": 62513,
+        "hits": 27150,
+        "early": 6602
+      },
+      "pooled_history": {
+        "checks": 62513,
+        "hits": 24668,
+        "early": 5186
+      }
+    },
+    "13": {
+      "multiclass": {
+        "checks": 62513,
+        "hits": 25296,
+        "early": 9022
+      },
+      "multiclass_near_aware": {
+        "checks": 62513,
+        "hits": 25417,
+        "early": 8439
+      },
+      "incumbent": {
+        "checks": 62513,
+        "hits": 24697,
+        "early": 9055
+      },
+      "pooled_history": {
+        "checks": 62513,
+        "hits": 22690,
+        "early": 7164
+      }
+    },
+    "15": {
+      "multiclass": {
+        "checks": 62513,
+        "hits": 21021,
+        "early": 13297
+      },
+      "multiclass_near_aware": {
+        "checks": 62513,
+        "hits": 21217,
+        "early": 12639
+      },
+      "incumbent": {
+        "checks": 62513,
+        "hits": 20587,
+        "early": 13165
+      },
+      "pooled_history": {
+        "checks": 62513,
+        "hits": 19202,
+        "early": 10652
+      }
+    }
+  }
+}
