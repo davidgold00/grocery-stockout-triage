@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - main
-      - stockout-policy-followup
   pull_request:
     branches: [main]
   workflow_dispatch:

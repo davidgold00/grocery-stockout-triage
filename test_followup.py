@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +9,7 @@ import pandas as pd
 
 from backtest import queue
 from followup import compare_queues, fit_temperature, recommend
+from review import assess
 from stockout_features import NEW_FEATURES, SQL
 
 
@@ -35,7 +37,7 @@ class FollowupChecks(unittest.TestCase):
             db.table("panel").write_parquet(str(path))
             frame = db.execute(SQL, [[str(path)], 1, 1]).df().sort_values(["day", "store_id"])
             db.execute("""update panel set hours_stock_status = list_transform(range(24), lambda h: 0),
-                       sale_amount = 999.0 where dt = date '2024-06-25'""")
+                       sale_amount = 90.0 where dt = date '2024-06-25'""")
             changed_path = Path(directory) / "changed.parquet"
             db.table("panel").write_parquet(str(changed_path))
             changed = db.execute(SQL, [[str(changed_path)], 1, 1]).df().sort_values(["day", "store_id"])
@@ -71,6 +73,22 @@ class FollowupChecks(unittest.TestCase):
         uncertain = {"hits_per_100_gain": 8, "conditional_store_bootstrap_utility_95": [-1, 2]}
         self.assertEqual(recommend(clear, clear), "shadow_pilot_challenger")
         self.assertEqual(recommend(clear, uncertain), "retain_incumbent_collect_more_data")
+
+    def test_followup_agent_renders_verified_cited_values(self):
+        case = {"case_id": "F001", "policy": "multiclass", "rank": 1, "p_action": .62,
+                "p_near": .15, "early_sales": .2, "early_sales_avg": .1}
+        replies = iter([
+            {"tool": "queue"}, {"tool": "morning"},
+            {"action": "check_shelf", "reason": "Unsupported cause",
+             "citations": ["p_action", "early_sales"]},
+            {"action": "check_shelf", "citations": ["p_action", "early_sales"]},
+        ])
+        result = assess(lambda _: json.dumps(next(replies)), case)
+        self.assertEqual(result["status"], "needs_human_review")
+        self.assertEqual(
+            [item["value"] for item in result["proposal"]["cited_evidence"]], [.62, .2]
+        )
+        self.assertNotIn("reason", result["proposal"])
 
     def test_temperature_moves_overconfident_predictions_toward_uniformity(self):
         raw = np.tile([4.0, 0.0, 0.0], (6, 1))
