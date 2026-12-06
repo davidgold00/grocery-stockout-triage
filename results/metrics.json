@@ -1,0 +1,93 @@
+{
+  "data_sha256": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+  "sample": false,
+  "rows": {
+    "train": 2485541,
+    "validation": 669421,
+    "test": 763453
+  },
+  "locations": 898,
+  "dates": 16,
+  "validation_precision": {
+    "recent_oos": 0.43126839882247536,
+    "recent_window": 0.4385559324203251
+  },
+  "baseline": "recent_window",
+  "test": {
+    "predictive": {
+      "checks": 142922,
+      "hits": 77668,
+      "hits_per_100": 54.34292831054701,
+      "near": 9414,
+      "eligible_events": 254240,
+      "event_coverage": 0.3054908747640025
+    },
+    "recent_oos": {
+      "checks": 142922,
+      "hits": 67786,
+      "hits_per_100": 47.42866738500721,
+      "near": 8655,
+      "eligible_events": 254240,
+      "event_coverage": 0.2666220893643801
+    },
+    "recent_window": {
+      "checks": 142922,
+      "hits": 68634,
+      "hits_per_100": 48.021998012902145,
+      "near": 6465,
+      "eligible_events": 254240,
+      "event_coverage": 0.26995752045311516
+    }
+  },
+  "gain_per_100": 6.320930297644864,
+  "conditional_store_bootstrap_95": [
+    6.035496027528929,
+    6.6208486717928245
+  ],
+  "locations_improved": 809,
+  "weeks": {
+    "2024-06-10/2024-06-16": {
+      "predictive": {
+        "hits": 33426,
+        "checks": 62529
+      },
+      "recent_oos": {
+        "hits": 28868,
+        "checks": 62529
+      },
+      "recent_window": {
+        "hits": 29150,
+        "checks": 62529
+      }
+    },
+    "2024-06-17/2024-06-23": {
+      "predictive": {
+        "hits": 34214,
+        "checks": 62529
+      },
+      "recent_oos": {
+        "hits": 29936,
+        "checks": 62529
+      },
+      "recent_window": {
+        "hits": 30490,
+        "checks": 62529
+      }
+    },
+    "2024-06-24/2024-06-25": {
+      "predictive": {
+        "hits": 10028,
+        "checks": 17864
+      },
+      "recent_oos": {
+        "hits": 8982,
+        "checks": 17864
+      },
+      "recent_window": {
+        "hits": 8994,
+        "checks": 17864
+      }
+    }
+  },
+  "practical_gate_passed": true
+}

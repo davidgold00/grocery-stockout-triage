@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/
+.env
+.env.*
+*.log
+results/review_outcomes.csv
