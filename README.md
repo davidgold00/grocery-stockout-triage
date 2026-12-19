@@ -1,5 +1,7 @@
 # Fresh Grocery Stockout Triage
 
+**Split-shift experiment:** 7 morning checks plus 3 at noon flagged **1.95% fewer** actionable stockouts versus the morning-only model at the same allocated budget. Missed the historical warning target; keep the morning-only queue. [Result and replay instructions](split_shift_protocol.md).
+
 Fresh grocery teams have limited time for inventory checks. Each shift needs to prioritize products that are likely to run out while there is still time to verify stock or arrange replenishment. This project uses machine learning to allocate a fixed number of checks to those products.
 
 **Same 62,513 checks. 757 more stockouts flagged with time to act.** In a historical replay across 898 locations, the model found **49.03 later stockouts per 100 checks**, up from **47.82** for the refit previous model. It also flagged **191 fewer cases that ran out too early**.
