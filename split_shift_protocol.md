@@ -4,6 +4,30 @@
 investigation slots at 09:00, or reserve part of the same budget for noon?
 An investigation is a review of one SKU, not a restock on the shelf.
 
+## Result: Missed the historical warning target; keep the morning-only queue.
+
+Validation selected **7 checks at 09:00 and 3 at noon**,
+using `multiclass` for the morning and `multiclass` for noon.
+The split ML queue detected **30,084** actionable stockouts versus
+**30,681** morning-only (**-1.95%**, target **+10%**).
+The paired 95% store-bootstrap interval for the difference was
+**-750 to -438** warnings, conditional on this week.
+
+| Queue | Allocated slots | Actual checks | Actionable warnings | Too soon |
+|---|---:|---:|---:|---:|
+| Morning ML | 62,513 | 62,513 | 30,681 | 3,563 |
+| Split ML | 62,513 | 62,511 | 30,084 | 3,925 |
+| Split historical rate | 62,513 | 62,509 | 25,953 | 3,144 |
+
+All policies used the same actual number of slots on **6,279 of 6,284** store-days.
+Within those days, morning ML found **30,665** warnings, split ML **30,069**, and the split rate **25,940**.
+The split model beat the split historical rule by **4,131** actionable
+warnings, but it trailed the morning model on **all seven days** and
+produced **362 more** flags with too little lead time. Keep the morning
+queue for this use case rather than reserving noon slots.
+
+See [aggregate replay results](results/split_shift.json) for daily and validation counts.
+
 ## What counts as a warning
 
 - Start with the same pool as the original study: in stock at 08:00 with seven
