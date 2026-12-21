@@ -21,6 +21,26 @@ These are **retrospective prioritization results** from one retailer's anonymize
 - **Predictive layer:** A histogram gradient booster uses only data through 08:00 and lagged history. Decision-day weather, promotions, and complete-day sales do not enter. Both rules and the model get the same check capacity; rule selection uses a separate validation period.
 - **AI review layer:** An optional local language model looks up bounded evidence for a queued case, requests the blocks it needs, and returns a cited recommendation or abstains. It cannot change the ranking, change inventory, or infer a proven cause. A person decides what to do. This layer did not produce the backtest gain, and its reviewer value is **not yet measured**.
 
+## Try the review workflow without a data download
+
+From the repository root, Python 3.12 and the saved review cases are enough:
+
+```sh
+python review.py
+python review.py R001
+```
+
+The first command lists 60 saved cases. The second opens the manual review for R001 with the queue score (0.627), morning sales, recent stockout history and prior discount/promotion fields. The score ranks risk; it is not a confirmed inventory count or a guaranteed probability. The analyst can inspect the evidence before choosing whether to check the shelf, investigate replenishment or monitor. No model server or credentials are required.
+
+## Follow-up experiments
+
+Two separate draft studies use the publisher's later June 26–July 2, 2024 evaluation file. Their results do not replace the June 10–25 headline above.
+
+- [Single-shift model comparison](https://github.com/davidgold00/grocery-stockout-triage/pull/1): at 62,513 checks, LightGBM flagged 757 more later stockouts than the refit previous model.
+- [Split-shift replay](https://github.com/davidgold00/grocery-stockout-triage/pull/2): reserving three of ten slots for noon flagged 30,084 later stockouts versus 30,681 for the morning-only comparator (1.95% fewer), missing the +10% target. Keep the morning-only schedule. This is a different endpoint on an already-used evaluation week, not a new independent holdout.
+
+Neither draft has been merged into the main implementation. Neither establishes prevented stockouts or faster human review.
+
 ## Reproduce
 
 Use Python 3.12. Download the original training parquet directly rather than committing the source file.
@@ -33,7 +53,6 @@ mkdir -p data
 curl -fL https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/train.parquet -o data/train.parquet
 OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=4 python backtest.py
 python -m unittest -v
-python review.py
 python review.py R001
 ```
 
