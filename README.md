@@ -34,12 +34,14 @@ The first command lists 60 saved cases. The second opens the manual review for R
 
 ## Follow-up experiments
 
-Two separate draft studies use the publisher's later June 26–July 2, 2024 evaluation file. Their results do not replace the June 10–25 headline above.
+The first two draft studies use the publisher's later June 26–July 2, 2024 evaluation file. A third tests masked local history on disjoint store groups. Their results do not replace the June 10–25 headline above.
 
 - [Single-shift model comparison](https://github.com/davidgold00/grocery-stockout-triage/pull/1): at 62,513 checks, LightGBM flagged 757 more later stockouts than the refit previous model.
 - [Split-shift replay](https://github.com/davidgold00/grocery-stockout-triage/pull/2): reserving three of ten slots for noon flagged 30,084 later stockouts versus 30,681 for the morning-only comparator (1.95% fewer), missing the +10% target. Keep the morning-only schedule. This is a different endpoint on an already-used evaluation week, not a new independent holdout.
 
-Neither draft has been merged into the main implementation. Neither establishes prevented stockouts or faster human review.
+- [Masked-location transfer replay](https://github.com/davidgold00/grocery-stockout-triage/blob/b32d6315a4788ddabd9cbf3a591a08990dd65c8c/TRANSFER_REPLAY.md): across 28,388 equal checks at 178 held-out stores, expanded transfer flagged 15,109 later stockouts versus 14,743 for the simpler short-history model (+2.48%). It missed the +10% target and selected 199 additional too-soon events. Retain the simpler comparator. This masks existing histories rather than observing new openings. [Draft PR](https://github.com/davidgold00/grocery-stockout-triage/pull/3)
+
+None of these drafts has been merged into the main implementation. None establishes prevented stockouts or faster human review.
 
 ## Reproduce
 
