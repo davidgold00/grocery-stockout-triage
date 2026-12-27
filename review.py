@@ -23,6 +23,10 @@ lost sales or same-day promotion from these data. Do not change the queue,
 order goods or contact anyone. Return only one JSON object per turn."""
 
 
+class AgentUnavailable(Exception):
+    """The local model server returned an unusable response envelope."""
+
+
 def evidence(case, tool):
     return {key: float(case[key]) for key in FIELDS[tool]}
 
@@ -33,7 +37,13 @@ def ollama(model, messages):
     request = Request("http://127.0.0.1:11434/api/chat", body,
                       {"Content-Type":"application/json"})
     with urlopen(request, timeout=90) as response:
-        return json.loads(response.read())["message"]["content"]
+        try:
+            content = json.loads(response.read())["message"]["content"]
+            if not isinstance(content, str):
+                raise TypeError("Expected message content")
+        except (ValueError, KeyError, TypeError) as exc:
+            raise AgentUnavailable("Invalid local model response") from exc
+        return content
 
 
 def assess(call, case):
@@ -43,7 +53,13 @@ def assess(call, case):
     messages = [{"role":"system","content":PROMPT},
                 {"role":"user","content":f"Review {case['case_id']}."}]
     for _ in range(6):
-        raw = call(messages)
+        try:
+            raw = call(messages)
+        except (OSError, AgentUnavailable):
+            return {"case_id":case["case_id"],"status":"agent_unavailable",
+                    "message":"Local model unavailable. Continue with manual review.",
+                    "evidence":{tool:evidence(case,tool) for tool in FIELDS},
+                    "trace":trace}
         messages.append({"role":"assistant","content":raw})
         try:
             reply = json.loads(raw)
