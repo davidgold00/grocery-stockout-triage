@@ -66,26 +66,29 @@ def assess(call, case):
             if type(reply) is not dict:
                 raise ValueError("Expected an object")
             tool = reply.get("tool")
-            if type(tool) is str and tool in FIELDS and tool not in observed:
+            if set(reply)=={"tool"} and type(tool) is str and tool in FIELDS and tool not in observed:
                 observed[tool] = evidence(case, tool)
                 trace.append({"tool":tool,"observed":observed[tool]})
                 messages.append({"role":"user","content":json.dumps(observed[tool])})
                 continue
             citations = reply.get("citations")
             valid_fields = {f for report in observed.values() for f in report}
-            if (len(observed)>=2 and type(reply.get("action")) is str
+            if (set(reply)=={"action","reason","citations"} and len(observed)>=2 and type(reply.get("action")) is str
                 and reply["action"] in ACTIONS
                 and type(reply.get("reason")) is str and 0<len(reply["reason"])<=300
                 and type(citations) is list and all(type(c) is str for c in citations)
-                and len(set(citations))>=2 and set(citations)<=valid_fields):
+                and len(citations)>=2 and len(set(citations))==len(citations) and set(citations)<=valid_fields):
                 return {"case_id":case["case_id"],"status":"needs_human_review",
                         "proposal":reply,"trace":trace,
+                        "note":"Model-written reason has not been verified for semantic relevance. Human review required.",
                         "latency_seconds":round(time.monotonic()-start,3)}
         except (ValueError,TypeError):
             pass
         messages.append({"role":"user","content":
                          "Invalid response. Request new evidence or cite only retrieved fields."})
-    return {"case_id":case["case_id"],"status":"abstained","trace":trace}
+    return {"case_id":case["case_id"],"status":"abstained","trace":trace,
+            "message":"No verified proposal. Continue with manual review.",
+            "evidence":{tool:evidence(case,tool) for tool in FIELDS}}
 
 
 def main():

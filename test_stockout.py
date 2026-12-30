@@ -2,7 +2,7 @@ import json
 import unittest
 import pandas as pd
 from backtest import queue, paired
-from review import assess
+from review import assess, FIELDS
 
 
 class Checks(unittest.TestCase):
@@ -30,7 +30,27 @@ class Checks(unittest.TestCase):
         self.assertEqual(len(out["trace"]),2)
 
     def test_bad_output_abstains(self):
-        self.assertEqual(assess(lambda _:"[]",{"case_id":"x"})["status"],"abstained")
+        case={"case_id":"x",**{field:1 for fields in FIELDS.values() for field in fields}}
+        result=assess(lambda _:"[]",case)
+        self.assertEqual(result["status"],"abstained")
+        self.assertEqual(set(result["evidence"]),set(FIELDS))
+        self.assertNotIn("proposal",result)
+
+    def test_strict_response_and_distinct_citations(self):
+        case={"case_id":"x",**{field:1 for fields in FIELDS.values() for field in fields}}
+        valid={"action":"monitor","reason":"Review these observations.","citations":["early_sales","prior_oos"]}
+        replies=iter([
+            {"tool":"morning","action":"monitor"},
+            {"tool":"morning"},{"tool":"history"},
+            {**valid,"extra":"unsupported"},
+            {**valid,"citations":["early_sales","prior_oos","early_sales"]},
+            valid,
+        ])
+        result=assess(lambda _:json.dumps(next(replies)),case)
+        self.assertEqual(result["status"],"needs_human_review")
+        self.assertEqual(result["proposal"],valid)
+        self.assertEqual(len(result["trace"]),2)
+        self.assertIn("semantic relevance",result["note"])
 
 
 if __name__=="__main__":
